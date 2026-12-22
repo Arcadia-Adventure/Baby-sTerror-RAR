@@ -200,9 +200,8 @@ public static class NightsSceneSetup
             // Wardrobes that open: aiming at their doors shows Hide.
             new HideSpec { name = "HideSpot LivingRoom", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A (1)", useDoors = true, exit = new Vector3(-3.6f, 0f, 6.97f), yaw = 270f },
             new HideSpec { name = "HideSpot UpstairsHall", wardrobe = "Environment/House/Commen/Wardrobe3_A (2)", useDoors = true, exit = new Vector3(-8.5f, 3.03f, -2.92f), yaw = 90f },
+            new HideSpec { name = "HideSpot NorthEast", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A (2)", useDoors = true, exit = new Vector3(-0.40f, 0f, 10.5f), yaw = 180f },
             // Solid wardrobes: a trigger in front of the face, and the peek overlay hides the inside.
-            new HideSpec { name = "HideSpot NorthEast", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A", exit = new Vector3(-0.40f, 0f, 10.5f), yaw = 180f,
-                triggerCenter = new Vector3(-0.40f, 1.2f, 11.02f), triggerSize = new Vector3(1.1f, 2f, 0.3f) },
             new HideSpec { name = "HideSpot BabyRoom", wardrobe = "Environment/House/First Floor/Wardrobe4", exit = new Vector3(-0.3f, 3.0f, -2.56f), yaw = 90f,
                 triggerCenter = new Vector3(-0.82f, 4.2f, -2.56f), triggerSize = new Vector3(0.3f, 2f, 1.5f) },
             new HideSpec { name = "HideSpot NorthHall", wardrobe = "Environment/House/First Floor/Wardrobe5", exit = new Vector3(1.66f, 3.03f, 2.68f), yaw = 180f,

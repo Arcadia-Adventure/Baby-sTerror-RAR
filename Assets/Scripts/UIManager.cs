@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using DG.Tweening;
 using ControlFreak2;
 using ControlFreak2.UI;
 using Ommy.Prefs;
@@ -94,10 +95,10 @@ public class UIManager : Singleton<UIManager>
         detectionTxt.text = string.Empty;
 
         SetUseDeviceButton(false, null, 0f);
-        SetInteractButton(false);
-        SetFlashlightButtonVisible(false);
+        SetInteractButton(false, null, 0f);
+        SetButtonVisible(flashlight, false, null, 0f);
         SetCrouchState(false);
-        SetCrouchButtonVisible(false);
+        SetButtonVisible(crouch, false, null, 0f);
         SetSprintButtonVisible(true);
     }
 
@@ -169,7 +170,7 @@ public class UIManager : Singleton<UIManager>
     }
 
     /// <summary>Shows or hides the Interact button, labelled with what it'll do.</summary>
-    public void SetInteractButton(bool visible, string label = null)
+    public void SetInteractButton(bool visible, string label = null, float fadeDuration = 0.3f)
     {
         if (interact == null)
             return;
@@ -177,7 +178,7 @@ public class UIManager : Singleton<UIManager>
         if (visible)
             interactLabel.text = label;
 
-        SetButtonVisible(interact, visible, interactLabel);
+        SetButtonVisible(interact, visible, interactLabel, fadeDuration);
     }
 
     public void SetCrouchState(bool crouched)
@@ -219,9 +220,26 @@ public class UIManager : Singleton<UIManager>
         _buttonVisible[button] = visible;
 
         float alpha = visible ? 1f : 0f;
+        if (fadeDuration <= 0f)
+        {
+            // A zero-length tween still waits for DOTween's next update, so the button shows for a frame.
+            SetAlpha(button.image, alpha);
+            if (label != null)
+                SetAlpha(label, alpha);
+            return;
+        }
+
         TweenUtilities.Fade(button.image, alpha, fadeDuration);
         if (label != null)
             TweenUtilities.Fade(label, alpha, fadeDuration);
+    }
+
+    static void SetAlpha(Graphic graphic, float alpha)
+    {
+        graphic.DOKill();
+        Color c = graphic.color;
+        c.a = alpha;
+        graphic.color = c;
     }
 
     #endregion
