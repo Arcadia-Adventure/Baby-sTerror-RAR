@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using GoogleMobileAds.Api;
+using GoogleMobileAds.Common;
 #if gameanalytics_admob_enabled
 using GameAnalyticsSDK;
 #endif
@@ -73,6 +74,12 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         }
     }
     
+    // On Android the plugin delivers every ad callback on a fresh Java thread. The handlers load
+    // scenes, toggle UI, start coroutines and log analytics, which must not run alongside the Unity
+    // thread (Unity APIs throw off it, and the extra threads contend for its locks: ANRs), so each
+    // callback is queued to Unity's next Update. MobileAds.Initialize creates the executor.
+    static void OnUnityThread(Action action) => MobileAdsEventExecutor.ExecuteInUpdate(action);
+
     #region Initialization
     
     public void Initialize(string appId, bool enableLogs = false)
@@ -86,7 +93,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         Debug.Log("[AdMob] SDK initialization started...");
         
         // Initialize AdMob SDK
-        MobileAds.Initialize((InitializationStatus initializationStatus) =>
+        MobileAds.Initialize((InitializationStatus initializationStatus) => OnUnityThread(() =>
         {
             Dictionary<string, AdapterStatus> map = initializationStatus.getAdapterStatusMap();
             foreach (KeyValuePair<string, AdapterStatus> keyValuePair in map)
@@ -107,7 +114,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
             _isInitialized = true;
             OnAdsInitialized?.Invoke();
             Debug.Log("[AdMob] SDK initialized successfully.");
-        });
+        }));
     }
     
     #endregion
@@ -131,18 +138,18 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         
         _bannerAd = new BannerView(adUnitId, AdSize.Banner, ConvertBannerPosition(position));
         
-        _bannerAd.OnBannerAdLoaded += () => 
+        _bannerAd.OnBannerAdLoaded += () => OnUnityThread(() =>
         {
             Debug.Log("[AdMob] Banner loaded successfully.");
             OnAdLoaded?.Invoke(adUnitId);
-        };
-        _bannerAd.OnBannerAdLoadFailed += (LoadAdError error) => 
+        });
+        _bannerAd.OnBannerAdLoadFailed += (LoadAdError error) => OnUnityThread(() =>
         {
             Debug.LogError($"[AdMob] Banner failed to load: {error.GetMessage()}");
             OnAdFailedToLoad?.Invoke(adUnitId, error.GetMessage());
-        };
-        _bannerAd.OnAdClicked += () => OnAdClicked?.Invoke(adUnitId);
-        _bannerAd.OnAdPaid += (AdValue adValue) => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0);
+        });
+        _bannerAd.OnAdClicked += () => OnUnityThread(() => OnAdClicked?.Invoke(adUnitId));
+        _bannerAd.OnAdPaid += (AdValue adValue) => OnUnityThread(() => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0));
 #if gameanalytics_admob_enabled
         GameAnalyticsILRD.SubscribeAdMobImpressions(adUnitId, _bannerAd);
 #endif
@@ -210,7 +217,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         
         Debug.Log($"[AdMob] Loading Interstitial: {adUnitId}");
         
-        InterstitialAd.Load(adUnitId, new AdRequest(), (InterstitialAd ad, LoadAdError error) =>
+        InterstitialAd.Load(adUnitId, new AdRequest(), (InterstitialAd ad, LoadAdError error) => OnUnityThread(() =>
         {
             if (error != null || ad == null)
             {
@@ -224,12 +231,12 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
             OnAdLoaded?.Invoke(adUnitId);
             
             // Register events
-            _interstitialAd.OnAdFullScreenContentOpened += () => 
+            _interstitialAd.OnAdFullScreenContentOpened += () => OnUnityThread(() =>
             {
                 Debug.Log("[AdMob] Interstitial opened.");
                 OnAdShown?.Invoke(adUnitId);
-            };
-            _interstitialAd.OnAdFullScreenContentClosed += () => 
+            });
+            _interstitialAd.OnAdFullScreenContentClosed += () => OnUnityThread(() =>
             {
                 Debug.Log("[AdMob] Interstitial closed.");
                 OnAdClosed?.Invoke(adUnitId);
@@ -243,21 +250,21 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
                     _interstitialAd.Destroy();
                     _interstitialAd = null;
                 }
-            };
-            _interstitialAd.OnAdFullScreenContentFailed += (AdError adError) => 
+            });
+            _interstitialAd.OnAdFullScreenContentFailed += (AdError adError) => OnUnityThread(() =>
             {
                 Debug.LogError($"[AdMob] Interstitial failed to show: {adError.GetMessage()}");
                 _currentInterstitialFailCallback?.Invoke();
                 _currentInterstitialSuccessCallback = null;
                 _currentInterstitialFailCallback = null;
                 _interstitialAd = null;
-            };
-            _interstitialAd.OnAdClicked += () => OnAdClicked?.Invoke(adUnitId);
-            _interstitialAd.OnAdPaid += (AdValue adValue) => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0);
+            });
+            _interstitialAd.OnAdClicked += () => OnUnityThread(() => OnAdClicked?.Invoke(adUnitId));
+            _interstitialAd.OnAdPaid += (AdValue adValue) => OnUnityThread(() => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0));
 #if gameanalytics_admob_enabled
             GameAnalyticsILRD.SubscribeAdMobImpressions(adUnitId, _interstitialAd);
 #endif
-        });
+        }));
     }
     
     public void ShowInterstitial(string adUnitId, Action onSuccess = null, Action onFail = null)
@@ -303,7 +310,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         
         Debug.Log($"[AdMob] Loading Rewarded: {adUnitId}");
         
-        RewardedAd.Load(adUnitId, new AdRequest(), (RewardedAd ad, LoadAdError error) =>
+        RewardedAd.Load(adUnitId, new AdRequest(), (RewardedAd ad, LoadAdError error) => OnUnityThread(() =>
         {
             if (error != null || ad == null)
             {
@@ -317,12 +324,12 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
             OnAdLoaded?.Invoke(adUnitId);
             
             // Register events
-            _rewardedAd.OnAdFullScreenContentOpened += () => 
+            _rewardedAd.OnAdFullScreenContentOpened += () => OnUnityThread(() =>
             {
                 Debug.Log("[AdMob] Rewarded ad opened.");
                 OnAdShown?.Invoke(adUnitId);
-            };
-            _rewardedAd.OnAdFullScreenContentClosed += () => 
+            });
+            _rewardedAd.OnAdFullScreenContentClosed += () => OnUnityThread(() =>
             {
                     Debug.Log("[AdMob] Rewarded ad closed.");
                     OnAdClosed?.Invoke(adUnitId);
@@ -333,21 +340,21 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
                         _rewardedAd.Destroy();
                         _rewardedAd = null;
                     }
-            };
-            _rewardedAd.OnAdFullScreenContentFailed += (AdError adError) => 
+            });
+            _rewardedAd.OnAdFullScreenContentFailed += (AdError adError) => OnUnityThread(() =>
             {
                 Debug.LogError($"[AdMob] Rewarded ad failed to show: {adError.GetMessage()}");
                 _currentRewardedFailCallback?.Invoke();
                 _currentRewardedCallback = null;
                 _currentRewardedFailCallback = null;
                 _rewardedAd = null;
-            };
-            _rewardedAd.OnAdClicked += () => OnAdClicked?.Invoke(adUnitId);
-            _rewardedAd.OnAdPaid += (AdValue adValue) => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0);
+            });
+            _rewardedAd.OnAdClicked += () => OnUnityThread(() => OnAdClicked?.Invoke(adUnitId));
+            _rewardedAd.OnAdPaid += (AdValue adValue) => OnUnityThread(() => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0));
 #if gameanalytics_admob_enabled
             GameAnalyticsILRD.SubscribeAdMobImpressions(adUnitId, _rewardedAd);
 #endif
-        });
+        }));
     }
     
     public void ShowRewarded(string adUnitId, Action<int> onSuccess = null, Action onFail = null)
@@ -357,14 +364,14 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
             _currentRewardedCallback = onSuccess;
             _currentRewardedFailCallback = onFail;
             
-            _rewardedAd.Show((Reward reward) =>
+            _rewardedAd.Show((Reward reward) => OnUnityThread(() =>
             {
                     Debug.Log($"[AdMob] Rewarded ad completed. Reward: {reward.Amount}");
                     OnRewardedAdRewarded?.Invoke(adUnitId, (int)reward.Amount);
                     _currentRewardedCallback?.Invoke((int)reward.Amount);
                     _currentRewardedCallback = null;
                     _currentRewardedFailCallback = null;
-            });
+            }));
         }
         else
         {
@@ -398,18 +405,18 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         
         _mrecAd = new BannerView(adUnitId, AdSize.MediumRectangle, ConvertBannerPosition(position));
         
-        _mrecAd.OnBannerAdLoaded += () => 
+        _mrecAd.OnBannerAdLoaded += () => OnUnityThread(() =>
         {
             Debug.Log("[AdMob] MRec loaded successfully.");
             OnAdLoaded?.Invoke(adUnitId);
-        };
-        _mrecAd.OnBannerAdLoadFailed += (LoadAdError error) => 
+        });
+        _mrecAd.OnBannerAdLoadFailed += (LoadAdError error) => OnUnityThread(() =>
         {
             Debug.LogError($"[AdMob] MRec failed to load: {error.GetMessage()}");
             OnAdFailedToLoad?.Invoke(adUnitId, error.GetMessage());
-        };
-        _mrecAd.OnAdClicked += () => OnAdClicked?.Invoke(adUnitId);
-        _mrecAd.OnAdPaid += (AdValue adValue) => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0);
+        });
+        _mrecAd.OnAdClicked += () => OnUnityThread(() => OnAdClicked?.Invoke(adUnitId));
+        _mrecAd.OnAdPaid += (AdValue adValue) => OnUnityThread(() => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0));
 #if gameanalytics_admob_enabled
         GameAnalyticsILRD.SubscribeAdMobImpressions(adUnitId, _mrecAd);
 #endif
@@ -476,7 +483,7 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
         
         Debug.Log($"[AdMob] Loading App Open: {adUnitId}");
         
-        AppOpenAd.Load(adUnitId, new AdRequest(), (AppOpenAd ad, LoadAdError error) =>
+        AppOpenAd.Load(adUnitId, new AdRequest(), (AppOpenAd ad, LoadAdError error) => OnUnityThread(() =>
         {
             if (error != null || ad == null)
             {
@@ -490,12 +497,12 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
             OnAdLoaded?.Invoke(adUnitId);
             
             // Register events
-            _appOpenAd.OnAdFullScreenContentOpened += () => 
+            _appOpenAd.OnAdFullScreenContentOpened += () => OnUnityThread(() =>
             {
                 Debug.Log("[AdMob] App Open ad opened.");
                 OnAdShown?.Invoke(adUnitId);
-            };
-            _appOpenAd.OnAdFullScreenContentClosed += () => 
+            });
+            _appOpenAd.OnAdFullScreenContentClosed += () => OnUnityThread(() =>
             {
                 Debug.Log("[AdMob] App Open ad closed.");
                 OnAdClosed?.Invoke(adUnitId);
@@ -509,21 +516,21 @@ public class AdMobAdsManager : MonoBehaviour, IAdsManager
                     _appOpenAd.Destroy();
                     _appOpenAd = null;
                 }
-            };
-            _appOpenAd.OnAdFullScreenContentFailed += (AdError adError) => 
+            });
+            _appOpenAd.OnAdFullScreenContentFailed += (AdError adError) => OnUnityThread(() =>
             {
                 Debug.LogError($"[AdMob] App Open ad failed to show: {adError.GetMessage()}");
                 _currentAppOpenFailCallback?.Invoke();
                 _currentAppOpenSuccessCallback = null;
                 _currentAppOpenFailCallback = null;
                 _appOpenAd = null;
-            };
-            _appOpenAd.OnAdClicked += () => OnAdClicked?.Invoke(adUnitId);
-            _appOpenAd.OnAdPaid += (AdValue adValue) => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0);
+            });
+            _appOpenAd.OnAdClicked += () => OnUnityThread(() => OnAdClicked?.Invoke(adUnitId));
+            _appOpenAd.OnAdPaid += (AdValue adValue) => OnUnityThread(() => OnAdRevenuePaid?.Invoke(adUnitId, (double)adValue.Value / 1000000.0));
 #if gameanalytics_admob_enabled
             GameAnalyticsILRD.SubscribeAdMobImpressions(adUnitId, _appOpenAd);
 #endif
-        });
+        }));
     }
     
     public void ShowAppOpen(string adUnitId, Action onSuccess = null, Action onFail = null)

@@ -73,6 +73,10 @@ namespace Ommy.Notifications
 
         void Start()
         {
+#if UNITY_ANDROID
+            // Channels persist on the device, so once per launch is enough for every later schedule.
+            RegisterNotificationChannels();
+#endif
             if (!enableNotifications) return;
 
             // Cancel all previous notifications to reschedule fresh ones
@@ -88,24 +92,25 @@ namespace Ommy.Notifications
             SaveLastPlayTime();
         }
 
+        // On Android the UI thread waits (up to 2 s) for OnApplicationPause(true) to finish, and it
+        // fires on every interstitial or rewarded ad too, so pausing only saves the time. Reminders
+        // are rescheduled on resume instead, which doesn't block, counting from the session's start.
         void OnApplicationPause(bool pauseStatus)
         {
             if (pauseStatus)
             {
-                // App is going to background - schedule notifications
                 SaveLastPlayTime();
-                if (enableNotifications)
-                {
-                    CancelAllNotifications();
-                    ScheduleAllNotifications();
-                }
+                return;
             }
-            else
-            {
-                // App is coming to foreground - cancel notifications
-                CancelAllNotifications();
-                SaveLastPlayTime();
-            }
+
+            // Back from a full-screen ad: the player never left.
+            if (ArcadiaSdkManager.IsShowingFullScreenAd)
+                return;
+
+            CancelAllNotifications();
+            if (enableNotifications)
+                ScheduleAllNotifications();
+            SaveLastPlayTime();
         }
 
         void OnApplicationQuit()
@@ -148,9 +153,6 @@ namespace Ommy.Notifications
 
         void ScheduleAllNotifications()
         {
-#if UNITY_ANDROID
-            RegisterNotificationChannels();
-#endif
             // Schedule daily notification
             ScheduleDailyNotification();
 
