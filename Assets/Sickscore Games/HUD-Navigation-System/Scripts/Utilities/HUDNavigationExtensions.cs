@@ -171,9 +171,11 @@ namespace SickscoreGames.HUDNavigationSystem
 			if (useDistanceText != element.CompassBar.DistanceText.gameObject.activeSelf)
 				element.CompassBar.DistanceText.gameObject.SetActive (useDistanceText);
 
-			// update distance text if active
-			if (useDistanceText) // TODO add TextMeshPro support?
+			// update distance text if active and changed
+			if (useDistanceText && distance != element.LastCompassBarDistance) { // TODO add TextMeshPro support?
+				element.LastCompassBarDistance = distance;
 				element.CompassBar.DistanceText.text = string.Format (element.compassBarDistanceTextFormat, distance);
+			}
 		}
 		#endregion
 
@@ -206,9 +208,12 @@ namespace SickscoreGames.HUDNavigationSystem
 				if (showDistance != distanceText.gameObject.activeSelf)
 					distanceText.gameObject.SetActive (showDistance);
 
-				// update distance text if active
-				if (showDistance) // TODO add TextMeshPro support?
+				// update distance text if active and changed
+				if (showDistance && (distance != element.LastIndicatorDistance || distanceText != element.LastIndicatorDistanceText)) { // TODO add TextMeshPro support?
+					element.LastIndicatorDistance = distance;
+					element.LastIndicatorDistanceText = distanceText;
 					distanceText.text = string.Format ((onScreen) ? element.indicatorOnscreenDistanceTextFormat : element.indicatorOffscreenDistanceTextFormat, distance);
+				}
 			}
 		}
 

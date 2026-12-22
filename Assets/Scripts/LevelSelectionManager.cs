@@ -147,7 +147,7 @@ public class LevelSelectionManager : Singleton<LevelSelectionManager>
         AA_AnalyticsManager.Agent.TrackLevelSelected(selectedLevel, GamePreference.openLevels);
         loadingScreen.SetActive(true);
         GamePreference.selectedLevel = selectedLevel;
-        SceneManager.LoadSceneAsync("GamePlay");
+        SceneLoad.Load("GamePlay");
         AudioManager.Instance.PlaySFX(SFX.Click);    
     }
 }

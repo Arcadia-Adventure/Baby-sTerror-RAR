@@ -10,6 +10,9 @@ public class NannyStateManager : MonoBehaviour
     const float MinJumpScareDistance = 0.8f;
     const int DoorBangAttackVariant = 0;
     const float RetreatRepathInterval = 0.4f;
+    // Following a moving target: a new path when it has strayed this far from the current one, or this often.
+    const float FollowRepathDistance = 0.5f;
+    const float FollowRepathInterval = 0.25f;
     const float MinRetreatStep = 1f;
     const float RepelBlend = 0.2f;
     static readonly float[] RetreatAngles = { 0f, 45f, -45f, 90f, -90f };
@@ -204,6 +207,7 @@ public class NannyStateManager : MonoBehaviour
     float _repelEndTime;
     float _repelImmuneUntil;
     float _nextRetreatTime;
+    float _nextFollowRepathTime;
 
     // Stealth
     float _sightTimer;
@@ -467,7 +471,7 @@ public class NannyStateManager : MonoBehaviour
                 Vector3 spot = _compromisedSpot.ExitPosition;
                 agent.isStopped = false;
                 agent.speed = chaseSpeed;
-                agent.SetDestination(spot);
+                Follow(spot);
 
                 Vector3 delta = spot - transform.position;
                 delta.y = 0f;
@@ -479,7 +483,7 @@ public class NannyStateManager : MonoBehaviour
 
         agent.isStopped = false;
         agent.speed = chaseSpeed;
-        agent.SetDestination(visible ? _player.position : _lastKnownPlayerPosition);
+        Follow(visible ? _player.position : _lastKnownPlayerPosition);
 
         if (visible && PlanarDistanceToPlayer() <= attackRange)
         {
@@ -513,7 +517,7 @@ public class NannyStateManager : MonoBehaviour
         int variant = animationController.AttackVariants[Random.Range(0, animationController.AttackVariants.Length)];
 
         animationController.PlayAttack(variant);
-        audioController.Play(NannySound.Attack);
+        audioController.PlayOneShot(NannySound.Attack);
     }
 
     void TickAttack()
@@ -590,7 +594,7 @@ public class NannyStateManager : MonoBehaviour
         if (CanHearPlayer())
         {
             _lastKnownPlayerPosition = _player.position;
-            agent.SetDestination(_lastKnownPlayerPosition);
+            Follow(_lastKnownPlayerPosition);
             _stateTimer = 0f;
             return;
         }
@@ -731,7 +735,7 @@ public class NannyStateManager : MonoBehaviour
         agent.speed = retreatSpeed;
         // An attack or scream left playing would slide her across the floor in that pose.
         animationController.ReturnToLocomotion(RepelBlend);
-        audioController.Play(NannySound.Scream);
+        audioController.PlayOneShot(NannySound.Scream);
         UpdateRetreat();
     }
 
@@ -756,6 +760,21 @@ public class NannyStateManager : MonoBehaviour
         }
 
         FaceMovementDirection();
+    }
+
+    /// <summary>
+    /// Heads for a target that moves every frame. SetDestination is a full path search, so it
+    /// only runs when the target leaves the current path's end or the path is a little old.
+    /// </summary>
+    void Follow(Vector3 target)
+    {
+        Vector3 offset = target - agent.destination;
+        offset.y = 0f;
+        if (Time.time < _nextFollowRepathTime && offset.sqrMagnitude < FollowRepathDistance * FollowRepathDistance)
+            return;
+
+        _nextFollowRepathTime = Time.time + FollowRepathInterval;
+        agent.SetDestination(target);
     }
 
     void UpdateRetreat()
@@ -792,7 +811,7 @@ public class NannyStateManager : MonoBehaviour
         animationController.PlayDeath();
 
         audioController.SetFootstepsActive(false);
-        audioController.Play(NannySound.Death);
+        audioController.PlayOneShot(NannySound.Death);
     }
 
     void TickKnockedDown()
@@ -803,7 +822,7 @@ public class NannyStateManager : MonoBehaviour
         SetBodyCollidersEnabled(true);
         _screamEndTime = Time.time + screamDuration;
         animationController.PlayGetUp(getUpBlend);
-        audioController.Play(NannySound.Scream);
+        audioController.PlayOneShot(NannySound.Scream);
 
         _lastKnownPlayerPosition = _player.position;
         _screamedThisHunt = true;
@@ -814,7 +833,7 @@ public class NannyStateManager : MonoBehaviour
     {
         _screamEndTime = Time.time + screamDuration;
         animationController.PlayScream();
-        audioController.Play(NannySound.Scream);
+        audioController.PlayOneShot(NannySound.Scream);
     }
 
     void Hide()
@@ -921,7 +940,7 @@ public class NannyStateManager : MonoBehaviour
         agent.velocity = Vector3.zero;
 
         animationController.PlayAttack(DoorBangAttackVariant);
-        audioController.Play(NannySound.Attack);
+        audioController.PlayOneShot(NannySound.Attack);
     }
 
     void TickPullOut()
@@ -1306,15 +1325,19 @@ public class NannyStateManager : MonoBehaviour
         animationController.SetSpeed(speed);
         audioController.SetFootstepsActive(speed > 0.2f);
 
-        // The voice loop would cut off her death groan, or her shriek at the spray.
-        if (IsScreaming || State is NannyState.KnockedDown or NannyState.Repelled)
-            return;
-
-        if (State is NannyState.Chase or NannyState.Attack or NannyState.BangDoor)
-            audioController.Play(NannySound.Chasing);
-        else
-            audioController.Play(NannySound.Breathing);
+        // One-shots (attack, scream, death) always finish first; the controller holds the loop back until then.
+        audioController.SetLoop(VoiceLoopForState());
     }
+
+    NannySound VoiceLoopForState() => State switch
+    {
+        NannyState.Chase or NannyState.BangDoor => NannySound.Chasing,
+        // Her attack clip is the only voice here: the chase growl must not fill the rest of the swing.
+        NannyState.Attack or NannyState.PullOut => NannySound.None,
+        // Leave the death groan, or the shriek at the spray, alone.
+        NannyState.KnockedDown or NannyState.Repelled => NannySound.None,
+        _ => NannySound.Breathing,
+    };
 
     #endregion
 
@@ -1454,7 +1477,7 @@ public class NannyStateManager : MonoBehaviour
         animationController.PlayDeath();
 
         audioController.SetFootstepsActive(false);
-        audioController.Play(NannySound.Death);
+        audioController.PlayOneShot(NannySound.Death);
     }
 
     /// <summary>Sends her hunting toward a position, e.g. from a scripted scare or a noise.</summary>

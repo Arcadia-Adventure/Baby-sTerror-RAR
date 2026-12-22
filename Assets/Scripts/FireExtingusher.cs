@@ -20,6 +20,14 @@ public class FireExtingusher : UseableItem
     Coroutine extinguishRoutine;
     GameObject fireTarget;
 
+    // The casts run every frame while spraying, so they fill one shared buffer instead of allocating.
+    // fireLayer is usually empty, so the fire cast hits every layer, triggers included: the buffer is
+    // sized so a cluttered room can't push the fire out of the results.
+    static readonly RaycastHit[] Hits = new RaycastHit[64];
+    int heldItemLayer;
+
+    void Awake() => heldItemLayer = LayerMask.NameToLayer("HeldItem");
+
     public override void UseDevice()
     {
         base.UseDevice();
@@ -55,10 +63,10 @@ public class FireExtingusher : UseableItem
     GameObject DetectFire()
     {
         var origin = sprayVFX.transform;
-        var hits = Physics.SphereCastAll(origin.position, sprayRadius, origin.forward,
+        int count = Physics.SphereCastNonAlloc(origin.position, sprayRadius, origin.forward, Hits,
             sprayRange, fireLayer != 0 ? fireLayer : ~0, QueryTriggerInteraction.Collide);
-        foreach (var h in hits)
-            if (h.collider.CompareTag("Fire")) return h.collider.gameObject;
+        for (int i = 0; i < count; i++)
+            if (Hits[i].collider.CompareTag("Fire")) return Hits[i].collider.gameObject;
         return null;
     }
 
@@ -79,12 +87,13 @@ public class FireExtingusher : UseableItem
         Vector3 flatToNanny = Vector3.ProjectOnPlane(toNanny, Vector3.up);
         if (flatToNanny.sqrMagnitude > 0.0001f && Vector3.Angle(flatForward, flatToNanny) > sprayAngle) return null;
 
-        int mask = nannyBlockers & ~(1 << LayerMask.NameToLayer("HeldItem"));
-        foreach (var hit in Physics.RaycastAll(origin.position, toNanny / distance, distance, mask,
-                     QueryTriggerInteraction.Ignore))
+        int mask = nannyBlockers & ~(1 << heldItemLayer);
+        int count = Physics.RaycastNonAlloc(origin.position, toNanny / distance, Hits, distance, mask,
+            QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
         {
-            if (hit.transform.IsChildOf(transform)) continue;
-            if (hit.collider.GetComponentInParent<NannyStateManager>() == nanny) continue;
+            if (Hits[i].transform.IsChildOf(transform)) continue;
+            if (Hits[i].collider.transform.IsChildOf(nanny.transform)) continue;
             return null;
         }
         return nanny;

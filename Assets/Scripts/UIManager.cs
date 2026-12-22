@@ -91,7 +91,7 @@ public class UIManager : Singleton<UIManager>
         sl.value = PlayerPrefs.GetFloat(PrefKeys.MouseSensitivity);
         fps.mouseSensitivity = PlayerPrefs.GetFloat(PrefKeys.MouseSensitivity);
         crossHairDetection.sprite = knobImage;
-        detectionTxt.text = null;
+        detectionTxt.text = string.Empty;
 
         SetUseDeviceButton(false, null, 0f);
         SetInteractButton(false);
@@ -105,6 +105,9 @@ public class UIManager : Singleton<UIManager>
 
     public void SetCrosshair(CrosshairState state, string detectionText)
     {
+        // Called every frame. TMP only skips an unchanged text when both values are non-null, so
+        // assigning null would rebuild the text and its canvas every frame.
+        detectionText ??= string.Empty;
         detectionTxt.text = detectionText;
         if (currentCrosshairState == state) return;
         currentCrosshairState = state;
@@ -482,7 +485,7 @@ public class UIManager : Singleton<UIManager>
         AudioManager.Instance.PlaySFX(SFX.Click);
         StopReviveOfferForNavigation();
         AA_AnalyticsManager.Agent.TrackLevelAbandon(GamePreference.selectedLevel, "home_button");
-        SceneManager.LoadSceneAsync("MainMenu");
+        SceneLoad.Load("MainMenu");
     }
 
     public void ReplayBtn()
@@ -543,7 +546,7 @@ public class UIManager : Singleton<UIManager>
     void LoadCurrentScene()
     {
         KillUiTweens();
-        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+        SceneLoad.Load(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void SensivitySlider()

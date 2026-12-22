@@ -85,6 +85,15 @@ namespace SickscoreGames.HUDNavigationSystem
 		public bool IsInMinimapRadius;
 
 
+		// The distance each text last showed, so an unchanged distance isn't re-formatted every frame.
+		[System.NonSerialized]
+		public Text LastIndicatorDistanceText;
+		[System.NonSerialized]
+		public int LastIndicatorDistance = int.MinValue;
+		[System.NonSerialized]
+		public int LastCompassBarDistance = int.MinValue;
+
+
 		protected bool _isInitialized = false;
 		#endregion
 

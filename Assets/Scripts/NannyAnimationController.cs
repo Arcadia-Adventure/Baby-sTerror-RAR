@@ -12,6 +12,10 @@ public class NannyAnimationController : MonoBehaviour
     public const string DieParam = "Die";
     public const string LocomotionRateParam = "LocomotionRate";
 
+    // Set every frame, so hashed once instead of looked up by name each call.
+    static readonly int SpeedHash = Animator.StringToHash(SpeedParam);
+    static readonly int CrawlHash = Animator.StringToHash(CrawlParam);
+    static readonly int LocomotionRateHash = Animator.StringToHash(LocomotionRateParam);
     static readonly int LocomotionTag = Animator.StringToHash("Locomotion");
     static readonly int ScreamStateHash = Animator.StringToHash("Scream");
     static readonly int LocomotionStateHash = Animator.StringToHash("Locomotion");
@@ -58,7 +62,7 @@ public class NannyAnimationController : MonoBehaviour
     public void SetSpeed(float speed)
     {
         _moveSpeed = speed;
-        nannyAnimator.SetFloat(SpeedParam, speed, speedDamping, Time.deltaTime);
+        nannyAnimator.SetFloat(SpeedHash, speed, speedDamping, Time.deltaTime);
     }
 
     /// <summary>
@@ -95,12 +99,12 @@ public class NannyAnimationController : MonoBehaviour
     void ApplyLocomotionRate(float rate)
     {
         _locomotionRate = rate;
-        nannyAnimator.SetFloat(LocomotionRateParam, rate);
+        nannyAnimator.SetFloat(LocomotionRateHash, rate);
     }
 
     public void SetCrawling(bool isCrawling)
     {
-        nannyAnimator.SetBool(CrawlParam, isCrawling);
+        nannyAnimator.SetBool(CrawlHash, isCrawling);
     }
 
     public void PlayScream(Action onComplete = null)
@@ -135,7 +139,7 @@ public class NannyAnimationController : MonoBehaviour
         if (nannyAnimator.GetCurrentAnimatorStateInfo(0).tagHash == LocomotionTag && !nannyAnimator.IsInTransition(0))
             return;
 
-        CrossFade(nannyAnimator.GetBool(CrawlParam) ? CrawlLocomotionStateHash : LocomotionStateHash, blend);
+        CrossFade(nannyAnimator.GetBool(CrawlHash) ? CrawlLocomotionStateHash : LocomotionStateHash, blend);
     }
 
     void CrossFade(int stateHash, float blend)

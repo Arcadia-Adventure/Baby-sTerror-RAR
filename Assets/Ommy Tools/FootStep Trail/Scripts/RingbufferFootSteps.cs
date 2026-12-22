@@ -217,26 +217,22 @@ public class RingbufferFootSteps : MonoBehaviour
         agent.SetDestination(sampled);
     }
 
+    // Runs every frame while the trail follows its target, so the probe offsets aren't reallocated.
+    static readonly Vector3[] ProbeOffsets = { Vector3.zero, Vector3.down * 0.4f, Vector3.up * 0.2f };
+
     bool TrySampleNavMesh(Vector3 worldPosition, out Vector3 sampled)
     {
         sampled = worldPosition;
         float maxY = Mathf.Max(0.25f, sameFloorMaxY);
         float radius = Mathf.Min(Mathf.Max(0.25f, navMeshSampleDistance), maxY);
 
-        Vector3[] probes =
-        {
-            worldPosition,
-            worldPosition + Vector3.down * 0.4f,
-            worldPosition + Vector3.up * 0.2f
-        };
-
         bool found = false;
         float bestYDelta = float.MaxValue;
         float bestHoriz = float.MaxValue;
 
-        for (int i = 0; i < probes.Length; i++)
+        for (int i = 0; i < ProbeOffsets.Length; i++)
         {
-            if (!NavMesh.SamplePosition(probes[i], out var hit, radius, NavMesh.AllAreas))
+            if (!NavMesh.SamplePosition(worldPosition + ProbeOffsets[i], out var hit, radius, NavMesh.AllAreas))
                 continue;
 
             float yDelta = Mathf.Abs(hit.position.y - worldPosition.y);

@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+// No Stay events on purpose: an OnCollisionStay/OnTriggerStay method makes Unity report every
+// touching contact on every physics step, even when nothing listens to the event.
 public class OnCollistionTriggerEvent : MonoBehaviour
 {
     public UnityEvent<Collision> onCollisionEnter;
     public UnityEvent<Collision> onCollisionExit;
-    public UnityEvent<Collision> onCollisionStay;
     public UnityEvent<Collider> onTriggerEnter;
     public UnityEvent<Collider> onTriggerExit;
-    public UnityEvent<Collider> onTriggerStay;
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -22,11 +22,6 @@ public class OnCollistionTriggerEvent : MonoBehaviour
         onCollisionExit?.Invoke(collision);
     }
 
-    private void OnCollisionStay(Collision collision)
-    {
-        onCollisionStay?.Invoke(collision);
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         onTriggerEnter?.Invoke(other);
@@ -35,10 +30,5 @@ public class OnCollistionTriggerEvent : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         onTriggerExit?.Invoke(other);
-    }
-
-    private void OnTriggerStay(Collider other)
-    {
-        onTriggerStay?.Invoke(other);
     }
 }

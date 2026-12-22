@@ -293,5 +293,14 @@ class LevelThumbnailImporter : AssetPostprocessor
         importer.wrapMode = TextureWrapMode.Clamp;
         importer.maxTextureSize = 1024;
         importer.textureCompression = TextureImporterCompression.Compressed;
+        // Captures aren't a multiple of 4 on each side, which Android's default ETC2 can't compress,
+        // so they'd ship as raw RGB24 (all 20 stay loaded through the LevelDatabase). ASTC takes any size.
+        importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+        {
+            name = "Android",
+            overridden = true,
+            maxTextureSize = 1024,
+            format = TextureImporterFormat.ASTC_6x6,
+        });
     }
 }

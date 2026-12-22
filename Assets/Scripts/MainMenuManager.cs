@@ -24,6 +24,8 @@ public class MainMenuManager : Singleton<MainMenuManager>
     public TMP_Text nextNightCaption;
     [Tooltip("Opens level select (wire OnClick to AllNightsBtn). Shown only when Play goes straight into the next night.")]
     public GameObject allNightsButton;
+    [Tooltip("Covers the menu while Play loads the night.")]
+    public GameObject loadingScreen;
 
     bool _loadingGame;
 
@@ -70,11 +72,10 @@ public class MainMenuManager : Singleton<MainMenuManager>
         // One tap from the menu into the night, instead of a detour through level select.
         _loadingGame = true;
         int night = NextNight;
-        if (nextNightCaption != null)
-            nextNightCaption.text = "Loading...";
+        loadingScreen.SetActive(true);
         AA_AnalyticsManager.Agent.TrackLevelSelected(night, GamePreference.openLevels);
         GamePreference.selectedLevel = night;
-        SceneManager.LoadSceneAsync("GamePlay");
+        SceneLoad.Load("GamePlay");
     }
 
     public void AllNightsBtn()

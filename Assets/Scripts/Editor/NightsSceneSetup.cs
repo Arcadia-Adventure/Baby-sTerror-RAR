@@ -114,10 +114,78 @@ public static class NightsSceneSetup
     struct HideSpec
     {
         public string name, wardrobe;
-        public Vector3 view, exit;
+        public Vector3 exit;
         public float yaw;
         public bool useDoors;
         public Vector3 triggerCenter, triggerSize;
+    }
+
+    // Every hide view sits the same way in its wardrobe: centred, at eye height, just behind the
+    // front face. The inset must stay under HideSpot.hiddenNearClip, so the doors and front panel are
+    // clipped and each wardrobe shows the same clear room behind the shared overlay.
+    const float HideEyeHeight = 1.62f;
+    const float HideFrontInset = 0.12f;
+
+    [MenuItem("Baby's Terror/20 Nights/Align Hide Spots")]
+    public static void AlignHideSpots()
+    {
+        var scene = EditorSceneManager.GetActiveScene();
+        if (scene.path != GamePlayScene)
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                return;
+            scene = EditorSceneManager.OpenScene(GamePlayScene);
+        }
+
+        // Aligns the spots already in the scene, so hand edits to doors and triggers are kept.
+        var log = new List<string>();
+        GameObject overlay = EnsureHideOverlay();
+        Renderer[] renderers = Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None);
+        foreach (HideSpot spot in Object.FindObjectsByType<HideSpot>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            Vector3 p = spot.viewPoint.position;
+            List<Renderer> shell = renderers.Where(r => r.bounds.Contains(p) && r.bounds.size.x < 5f).ToList();
+            Bounds b = shell[0].bounds;
+            foreach (Renderer r in shell)
+            {
+                b.Encapsulate(r.bounds);
+                NotOccluder(r.gameObject);
+            }
+            foreach (DoorController door in spot.doors)
+                NotOccluder(door.gameObject);
+
+            float yaw = spot.viewPoint.eulerAngles.y;
+            Undo.RecordObject(spot.viewPoint, "Align hide spot");
+            spot.viewPoint.SetPositionAndRotation(HideViewPosition(b, yaw), Quaternion.Euler(4f, yaw, 0f));
+            Undo.RecordObject(spot, "Align hide spot");
+            spot.hiddenOverlay = overlay;
+            spot.allowLook = false;
+            EditorUtility.SetDirty(spot);
+            log.Add($"{spot.name}: view {p} -> {spot.viewPoint.position} in {string.Join(", ", shell.Select(r => r.name))}");
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[NightsSceneSetup] Hide spots:\n- " + string.Join("\n- ", log) +
+                  "\nRebake occlusion culling so the wardrobes are no longer occluders in the data.");
+    }
+
+    static Vector3 HideViewPosition(Bounds b, float yaw)
+    {
+        Vector3 forward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+        float frontExtent = Mathf.Abs(forward.x) * b.extents.x + Mathf.Abs(forward.z) * b.extents.z;
+        Vector3 view = b.center + forward * (frontExtent - HideFrontInset);
+        view.y = b.min.y + HideEyeHeight;
+        return view;
+    }
+
+    // The hide camera sits inside the wardrobe: as an occluder it would cull the whole house.
+    static void NotOccluder(GameObject wardrobe)
+    {
+        foreach (Renderer r in wardrobe.GetComponentsInChildren<Renderer>(true))
+        {
+            StaticEditorFlags flags = GameObjectUtility.GetStaticEditorFlags(r.gameObject);
+            GameObjectUtility.SetStaticEditorFlags(r.gameObject, flags & ~StaticEditorFlags.OccluderStatic);
+        }
     }
 
     static void HideSpots(List<string> log)
@@ -130,22 +198,16 @@ public static class NightsSceneSetup
         var specs = new[]
         {
             // Wardrobes that open: aiming at their doors shows Hide.
-            new HideSpec { name = "HideSpot LivingRoom", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A (1)", useDoors = true,
-                view = new Vector3(-2.58f, 1.62f, 6.97f), exit = new Vector3(-3.6f, 0f, 6.97f), yaw = 270f },
-            new HideSpec { name = "HideSpot UpstairsHall", wardrobe = "Environment/House/Commen/Wardrobe3_A (2)", useDoors = true,
-                view = new Vector3(-9.54f, 4.65f, -2.92f), exit = new Vector3(-8.5f, 3.03f, -2.92f), yaw = 90f },
+            new HideSpec { name = "HideSpot LivingRoom", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A (1)", useDoors = true, exit = new Vector3(-3.6f, 0f, 6.97f), yaw = 270f },
+            new HideSpec { name = "HideSpot UpstairsHall", wardrobe = "Environment/House/Commen/Wardrobe3_A (2)", useDoors = true, exit = new Vector3(-8.5f, 3.03f, -2.92f), yaw = 90f },
             // Solid wardrobes: a trigger in front of the face, and the peek overlay hides the inside.
-            new HideSpec { name = "HideSpot NorthEast", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A",
-                view = new Vector3(-0.40f, 1.62f, 11.52f), exit = new Vector3(-0.40f, 0f, 10.5f), yaw = 180f,
+            new HideSpec { name = "HideSpot NorthEast", wardrobe = "Environment/House/Ground Floor/Wardrobe3_A", exit = new Vector3(-0.40f, 0f, 10.5f), yaw = 180f,
                 triggerCenter = new Vector3(-0.40f, 1.2f, 11.02f), triggerSize = new Vector3(1.1f, 2f, 0.3f) },
-            new HideSpec { name = "HideSpot BabyRoom", wardrobe = "Environment/House/First Floor/Wardrobe4",
-                view = new Vector3(-1.32f, 4.62f, -2.56f), exit = new Vector3(-0.3f, 3.0f, -2.56f), yaw = 90f,
+            new HideSpec { name = "HideSpot BabyRoom", wardrobe = "Environment/House/First Floor/Wardrobe4", exit = new Vector3(-0.3f, 3.0f, -2.56f), yaw = 90f,
                 triggerCenter = new Vector3(-0.82f, 4.2f, -2.56f), triggerSize = new Vector3(0.3f, 2f, 1.5f) },
-            new HideSpec { name = "HideSpot NorthHall", wardrobe = "Environment/House/First Floor/Wardrobe5",
-                view = new Vector3(1.64f, 4.62f, 3.40f), exit = new Vector3(1.66f, 3.03f, 2.68f), yaw = 180f,
+            new HideSpec { name = "HideSpot NorthHall", wardrobe = "Environment/House/First Floor/Wardrobe5", exit = new Vector3(1.66f, 3.03f, 2.68f), yaw = 180f,
                 triggerCenter = new Vector3(1.64f, 4.2f, 2.98f), triggerSize = new Vector3(1.1f, 2f, 0.3f) },
-            new HideSpec { name = "HideSpot EastRoom", wardrobe = "Environment/House/Ground Floor/Wardrobe2",
-                view = new Vector3(4.58f, 1.62f, 0.64f), exit = new Vector3(4.72f, 0f, 1.5f), yaw = 0f,
+            new HideSpec { name = "HideSpot EastRoom", wardrobe = "Environment/House/Ground Floor/Wardrobe2", exit = new Vector3(4.72f, 0f, 1.5f), yaw = 0f,
                 triggerCenter = new Vector3(4.58f, 1.2f, 1.14f), triggerSize = new Vector3(1.0f, 2f, 0.3f) },
         };
 
@@ -164,7 +226,8 @@ public static class NightsSceneSetup
 
             var spot = GetOrAdd<HideSpot>(go);
             Transform view = EnsureChild(go.transform, "View").transform;
-            view.SetPositionAndRotation(s.view, Quaternion.Euler(4f, s.yaw, 0f));
+            view.SetPositionAndRotation(HideViewPosition(RendererBounds(wardrobe), s.yaw), Quaternion.Euler(4f, s.yaw, 0f));
+            NotOccluder(wardrobe);
             Transform exit = EnsureChild(go.transform, "Exit").transform;
             exit.SetPositionAndRotation(OnNavMesh(s.exit), Quaternion.Euler(0f, s.yaw, 0f));
 

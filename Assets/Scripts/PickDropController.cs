@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using DG.Tweening;
 using ControlFreak2;
 using Ommy.Attributes;
@@ -237,8 +238,7 @@ public class PickDropController : Singleton<PickDropController>
 
         if (heldPickable != null && heldPickable.itemType == baby.requireItem)
         {
-            UIManager.Instance.SetCrosshair(CrosshairState.Drop,
-                "Give " + heldPickable.itemType + " to Baby");
+            UIManager.Instance.SetCrosshair(CrosshairState.Drop, CachedPrompt(GivePrompts, "Give {0} to Baby", heldPickable.itemType));
         }
         else if (baby.canPickBaby)
         {
@@ -249,9 +249,23 @@ public class PickDropController : Singleton<PickDropController>
         }
         else
         {
-            UIManager.Instance.SetCrosshair(CrosshairState.None,
-                "Need " + baby.requireItem);
+            UIManager.Instance.SetCrosshair(CrosshairState.None, CachedPrompt(NeedPrompts, "Need {0}", baby.requireItem));
         }
+    }
+
+    // The baby's prompts are shown every frame she's in view, so each is built once per item.
+    static readonly Dictionary<ItemType, string> GivePrompts = new();
+    static readonly Dictionary<ItemType, string> NeedPrompts = new();
+
+    static string CachedPrompt(Dictionary<ItemType, string> cache, string format, ItemType item)
+    {
+        if (!cache.TryGetValue(item, out string prompt))
+        {
+            prompt = string.Format(format, item);
+            cache[item] = prompt;
+        }
+
+        return prompt;
     }
 
     void HandlePickableDetection(PickableItem pickable)

@@ -25,6 +25,8 @@ public class HideSpot : WorldInteractable
     [Tooltip("Can the player look around while hidden?")]
     public bool allowLook = true;
     [SerializeField] float enterDuration = 0.35f;
+    [Tooltip("Camera near clip while hidden. The view sits just behind the wardrobe front, so its doors and front panel fall inside this and every wardrobe shows the same view behind the overlay.")]
+    [SerializeField] float hiddenNearClip = 0.2f;
 
     [Header("Hide Task")]
     public TaskType onHiddenTask = TaskType.Hide;
@@ -55,6 +57,7 @@ public class HideSpot : WorldInteractable
 
     PickableItem _stashedItem;
     bool _busy;
+    float _nearClipBeforeHide;
 
     void Awake()
     {
@@ -128,6 +131,7 @@ public class HideSpot : WorldInteractable
         Occupied = this;
         Compromised = false;
         _hiddenSince = Time.time;
+        _nearClipBeforeHide = player.PlayerCamera.nearClipPlane;
 
         // Stash anything in hand (the baby can't come in, see CanInteract).
         _stashedItem = hands.heldPickable;
@@ -157,7 +161,10 @@ public class HideSpot : WorldInteractable
         }
 
         if (viewPoint != null)
+        {
             player.TeleportCameraTo(viewPoint);
+            player.PlayerCamera.nearClipPlane = hiddenNearClip;
+        }
         CloseDoors(0.25f);
 
         if (hiddenOverlay != null)
@@ -204,6 +211,7 @@ public class HideSpot : WorldInteractable
         if (hiddenOverlay != null)
             hiddenOverlay.SetActive(false);
 
+        player.PlayerCamera.nearClipPlane = _nearClipBeforeHide;
         if (exitPoint != null)
             player.TeleportFeetTo(exitPoint);
         player.ExitHide();

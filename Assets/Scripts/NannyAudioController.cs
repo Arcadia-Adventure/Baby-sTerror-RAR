@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using Ommy.Audio;
 using UnityEngine;
 
+/// <summary>
+/// Her voice has two layers on one source:
+/// - a background loop (breathing, chase growl) that NannyStateManager requests every frame from her state;
+/// - one-shots (attack, scream, death) that cut the loop and always play to the end.
+/// The loop only comes back once the one-shot has finished, and only if her state still asks for it.
+/// </summary>
 public class NannyAudioController : MonoBehaviour
 {
-    static readonly HashSet<NannySound> LoopingSounds = new()
-    {
-        NannySound.Breathing,
-        NannySound.Chasing
-    };
-
     [Serializable]
     public class AudioEntry
     {
@@ -30,50 +30,70 @@ public class NannyAudioController : MonoBehaviour
     public AudioClip DoorBangClip => doorBangClip;
 
     Dictionary<NannySound, AudioClip> _clipLookup;
-    NannySound _currentLoop = NannySound.None;
+    NannySound _playingLoop = NannySound.None;
+    bool _oneShotPlaying;
+
+    bool OneShotPlaying => _oneShotPlaying && voiceSource.isPlaying;
 
     private void Awake()
     {
-        if (voiceSource == null)
-            voiceSource = GetComponent<MyAudioSource>();
-
         _clipLookup = new Dictionary<NannySound, AudioClip>();
         foreach (var entry in audioEntries)
             _clipLookup[entry.sound] = entry.clip;
-    }
 
-    // In Start, because the sources are on child objects whose Awake may not have run yet.
-    private void Start()
-    {
         foreach (NannySound sound in Enum.GetValues(typeof(NannySound)))
         {
             if (sound != NannySound.None && (!_clipLookup.TryGetValue(sound, out var clip) || clip == null))
-                Debug.LogError($"[NannyAudioController] No clip for {sound} in Audio Entries, so it never plays.", this);
+                Debug.LogError($"[NannyAudioController] No clip for {sound} in Audio Entries.", this);
         }
     }
 
-    public void Play(NannySound sound)
+    /// <summary>
+    /// The background loop her state wants: Breathing, Chasing, or None for silence. Safe to call every frame.
+    /// Waits for a running one-shot to finish rather than cutting it.
+    /// </summary>
+    public void SetLoop(NannySound loop)
     {
-        if (!_clipLookup.TryGetValue(sound, out var clip) || clip == null)
+        if (OneShotPlaying)
+            return;
+        _oneShotPlaying = false;
+
+        if (loop == NannySound.None)
+        {
+            if (_playingLoop != NannySound.None)
+                Stop();
+            return;
+        }
+
+        if (_playingLoop == loop && voiceSource.isPlaying)
             return;
 
-        // Re-triggering a loop that's already running would restart it every frame.
-        bool isLooping = LoopingSounds.Contains(sound);
-        if (isLooping && _currentLoop == sound && voiceSource.isPlaying)
-            return;
+        StartVoice(loop, true);
+        _playingLoop = loop;
+    }
 
-        voiceSource.Stop();
-        voiceSource.loop = isLooping;
-        voiceSource.clip = clip;
-        voiceSource.Play();
-        _currentLoop = isLooping ? sound : NannySound.None;
+    /// <summary>Cuts the loop (or an earlier one-shot) and plays this one through.</summary>
+    public void PlayOneShot(NannySound sound)
+    {
+        StartVoice(sound, false);
+        _playingLoop = NannySound.None;
+        _oneShotPlaying = true;
     }
 
     public void Stop()
     {
         voiceSource.loop = false;
         voiceSource.Stop();
-        _currentLoop = NannySound.None;
+        _playingLoop = NannySound.None;
+        _oneShotPlaying = false;
+    }
+
+    void StartVoice(NannySound sound, bool loop)
+    {
+        voiceSource.Stop();
+        voiceSource.loop = loop;
+        voiceSource.clip = _clipLookup[sound];
+        voiceSource.Play();
     }
 
     public void SetFootstepsActive(bool active)
@@ -91,6 +111,4 @@ public class NannyAudioController : MonoBehaviour
         footStepSource.pitch = UnityEngine.Random.Range(0.8f, 1.1f);
         footStepSource.Play();
     }
-
-    public bool IsPlaying => voiceSource.isPlaying;
 }
