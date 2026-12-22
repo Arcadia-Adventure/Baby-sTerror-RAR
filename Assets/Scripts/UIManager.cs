@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
@@ -18,13 +20,22 @@ public class UIManager : Singleton<UIManager>
     [Header("Next Night Teaser")]
     [Tooltip("Group on the win screen that previews the next night, to pull the player into it.")]
     public GameObject nextNightGroup;
+    [Tooltip("The Next Night caption; the auto-next countdown is added to it.")]
+    public TextMeshProUGUI nextNightLabel;
     public Image nextNightThumbnail;
+    [Tooltip("On the thumbnail, so the picture crops to its slot instead of stretching.")]
+    public AspectRatioFitter nextNightThumbnailFitter;
     public TextMeshProUGUI nextNightTitle;
     public TextMeshProUGUI nextNightTeaser;
 
     [Header("Level Fail")]
     [Tooltip("Optional until the fail screen is built. Reuse ReplayBtn and HomeBtn for its buttons.")]
     public GameObject levelFailPanel;
+
+    [Header("Revive")]
+    [Tooltip("On the fail panel, hidden until the player dies with a revive left. Its OnClick calls ReviveBtn.")]
+    public Button reviveButton;
+    public TextMeshProUGUI reviveLabel;
 
     [Header("Pause")]
     public GameObject pausePanel;
@@ -47,8 +58,12 @@ public class UIManager : Singleton<UIManager>
     public TouchButtonSpriteAnimator door;
     public TouchButtonSpriteAnimator pick;
     public TouchButtonSpriteAnimator useDevice;
+    [Tooltip("Text on the Use button: what the held item does.")]
+    public TextMeshProUGUI useDeviceLabel;
     [Tooltip("Optional until the button exists in the scene. Presses E.")]
     public TouchButtonSpriteAnimator interact;
+    [Tooltip("Text on the Interact button: Use, Hide, Leave...")]
+    public TextMeshProUGUI interactLabel;
     [Tooltip("Optional until the button exists in the scene. Presses C.")]
     public TouchButtonSpriteAnimator crouch;
     [Tooltip("Optional until the button exists in the scene. Presses L.")]
@@ -57,8 +72,6 @@ public class UIManager : Singleton<UIManager>
     public TouchButtonSpriteAnimator sprint;
 
     [Header("Touch Button Sprites")]
-    public Sprite interactSprite;
-    public Sprite exitHideSprite;
     public Sprite crouchSprite;
     public Sprite standSprite;
     public Sprite flashlightOnSprite;
@@ -80,10 +93,11 @@ public class UIManager : Singleton<UIManager>
         crossHairDetection.sprite = knobImage;
         detectionTxt.text = null;
 
+        SetUseDeviceButton(false, null, 0f);
         SetInteractButton(false);
         SetFlashlightButtonVisible(false);
         SetCrouchState(false);
-        SetCrouchButtonVisible(true);
+        SetCrouchButtonVisible(false);
         SetSprintButtonVisible(true);
     }
 
@@ -138,25 +152,29 @@ public class UIManager : Singleton<UIManager>
 
     public void SetDoorButtonVisible(bool visible) => SetButtonVisible(door, visible);
     public void SetPickButtonVisible(bool visible) => SetButtonVisible(pick, visible);
-    public void SetUseDeviceButtonVisible(bool visible) => SetButtonVisible(useDevice, visible);
     public void SetCrouchButtonVisible(bool visible) => SetButtonVisible(crouch, visible);
     public void SetFlashlightButtonVisible(bool visible) => SetButtonVisible(flashlight, visible);
     public void SetSprintButtonVisible(bool visible) => SetButtonVisible(sprint, visible);
 
-    /// <summary>Shows or hides the Interact button, with an optional icon for what it'll do.</summary>
-    public void SetInteractButton(bool visible, Sprite sprite = null)
+    /// <summary>Shows or hides the Use button, labelled with what the held item does.</summary>
+    public void SetUseDeviceButton(bool visible, string label = null, float fadeDuration = 0.3f)
+    {
+        if (visible)
+            useDeviceLabel.text = label;
+
+        SetButtonVisible(useDevice, visible, useDeviceLabel, fadeDuration);
+    }
+
+    /// <summary>Shows or hides the Interact button, labelled with what it'll do.</summary>
+    public void SetInteractButton(bool visible, string label = null)
     {
         if (interact == null)
             return;
 
         if (visible)
-        {
-            Sprite icon = sprite != null ? sprite : interactSprite;
-            if (icon != null)
-                interact.SetSprite(icon);
-        }
+            interactLabel.text = label;
 
-        SetButtonVisible(interact, visible);
+        SetButtonVisible(interact, visible, interactLabel);
     }
 
     public void SetCrouchState(bool crouched)
@@ -177,26 +195,30 @@ public class UIManager : Singleton<UIManager>
     {
         SetDoorButtonVisible(false);
         SetPickButtonVisible(false);
-        SetUseDeviceButtonVisible(false);
+        SetUseDeviceButton(false);
         SetInteractButton(false);
         SetCrouchButtonVisible(false);
         SetSprintButtonVisible(false);
         SetFlashlightButtonVisible(false);
     }
 
-    void SetButtonVisible(TouchButtonSpriteAnimator button, bool visible)
+    // Whether each button was last asked to show or hide. A button hidden and shown again in the
+    // same frame (entering a hiding spot) is still opaque while its fade-out runs, so its alpha
+    // can't say which way it's going.
+    readonly Dictionary<TouchButtonSpriteAnimator, bool> _buttonVisible = new();
+
+    void SetButtonVisible(TouchButtonSpriteAnimator button, bool visible, TextMeshProUGUI label = null, float fadeDuration = 0.3f)
     {
-        // The newer buttons are optional until they're added to the scene.
-        if (button == null)
+        button.sourceControl.enabled = visible;
+
+        if (_buttonVisible.TryGetValue(button, out bool wasVisible) && wasVisible == visible)
             return;
+        _buttonVisible[button] = visible;
 
-        var img = button.image;
-        float targetAlpha = visible ? 1f : 0f;
-        button.transform.parent.GetComponent<TouchButton>().enabled = visible;
-
-        if (Mathf.Approximately(img.color.a, targetAlpha)) return;
-
-        TweenUtilities.Fade(img, targetAlpha, 0.3f);
+        float alpha = visible ? 1f : 0f;
+        TweenUtilities.Fade(button.image, alpha, fadeDuration);
+        if (label != null)
+            TweenUtilities.Fade(label, alpha, fadeDuration);
     }
 
     #endregion
@@ -216,6 +238,26 @@ public class UIManager : Singleton<UIManager>
         ShowNextNightTeaser(next);
         ArcadiaSdkManager.Agent.PrepareRewarded();
         ArcadiaSdkManager.Agent.PrepareInterstitial();
+
+        int autoNextSeconds = FirebaseManager.GameSettings.auto_next_seconds;
+        if (!isLastLevel && autoNextSeconds > 0)
+            StartCoroutine(AutoNextCountdown(autoNextSeconds));
+    }
+
+    /// <summary>Keeps the session going: counts down on the Next Night card, then starts it.</summary>
+    IEnumerator AutoNextCountdown(int seconds)
+    {
+        string baseText = nextNightLabel.text;
+
+        for (int remaining = seconds; remaining > 0; remaining--)
+        {
+            if (_sceneChangeInProgress) yield break;
+            nextNightLabel.text = $"{baseText}  ({remaining})";
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        if (!_sceneChangeInProgress)
+            NextBtn();
     }
 
     /// <summary>The cliffhanger: the next night's name, picture and hook, or the ending after the last.</summary>
@@ -256,8 +298,8 @@ public class UIManager : Singleton<UIManager>
             nextNightThumbnail.gameObject.SetActive(thumbnail != null);
 
             // The picture covers its masked slot, so it needs the sprite's own shape to crop instead of stretch.
-            if (thumbnail != null && nextNightThumbnail.TryGetComponent(out AspectRatioFitter fitter))
-                fitter.aspectRatio = thumbnail.rect.width / thumbnail.rect.height;
+            if (thumbnail != null)
+                nextNightThumbnailFitter.aspectRatio = thumbnail.rect.width / thumbnail.rect.height;
         }
 
         if (next != null)
@@ -268,6 +310,7 @@ public class UIManager : Singleton<UIManager>
     {
         SetCrosshair(CrosshairState.None, null);
         HideAllActionButtons();
+        SetReviveButtonVisible(false);
 
         if (levelFailPanel == null)
         {
@@ -278,6 +321,114 @@ public class UIManager : Singleton<UIManager>
         levelFailPanel.SetActive(true);
         ArcadiaSdkManager.Agent.PrepareRewarded();
     }
+
+    #region Revive
+
+    Coroutine _reviveCountdown;
+    bool _reviveAdRequested;
+
+    const string RevivePlacement = "revive_rewarded";
+
+    /// <summary>
+    /// The death screen with a way back: the fail panel opens with a Revive button that counts down.
+    /// Watching the ad revives; letting it run out, Replay or Home fail the level as usual.
+    /// </summary>
+    public void ShowReviveOffer()
+    {
+        if (levelFailPanel == null)
+        {
+            GamePlayManager.Instance.DeclineRevive();
+            LevelFailed();
+            return;
+        }
+
+        SetCrosshair(CrosshairState.None, null);
+        HideAllActionButtons();
+        levelFailPanel.SetActive(true);
+        SetReviveButtonVisible(true);
+        reviveButton.interactable = true;
+        _reviveAdRequested = false;
+
+        // Freeze the house (Nanny, survive timers) while the player decides.
+        Time.timeScale = 0f;
+
+        if (_reviveCountdown != null)
+            StopCoroutine(_reviveCountdown);
+        _reviveCountdown = StartCoroutine(ReviveCountdown(Mathf.Max(1, FirebaseManager.GameSettings.revive_countdown)));
+
+        AA_AnalyticsManager.Agent.TrackRewarded("offered", RevivePlacement);
+    }
+
+    IEnumerator ReviveCountdown(int seconds)
+    {
+        for (int remaining = seconds; remaining > 0; remaining--)
+        {
+            reviveLabel.text = $"Revive ({remaining})";
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        _reviveCountdown = null;
+        EndReviveOffer();
+    }
+
+    public void ReviveBtn()
+    {
+        if (_reviveAdRequested || !GamePlayManager.Instance.IsAwaitingRevive) return;
+        _reviveAdRequested = true;
+
+        if (_reviveCountdown != null)
+        {
+            StopCoroutine(_reviveCountdown);
+            _reviveCountdown = null;
+        }
+
+        reviveButton.interactable = false;
+        reviveLabel.text = "Revive";
+        AudioManager.Instance.PlaySFX(SFX.Click);
+
+        ArcadiaSdkManager.CurrentAdPlacement = RevivePlacement;
+        ArcadiaSdkManager.Agent.ShowRewardedAd(
+            _ => StartCoroutine(ReviveWhenAdCloses()),
+            EndReviveOffer);
+    }
+
+    // The reward arrives when the video ends, while its end card can stay up for as long as the
+    // player likes, so wait for the ad to close before the house starts moving again, or the
+    // Nanny's knockdown would tick away behind it. (The flag gives up on its own after a while.)
+    IEnumerator ReviveWhenAdCloses()
+    {
+        while (ArcadiaSdkManager.IsShowingFullScreenAd)
+            yield return null;
+
+        SetReviveButtonVisible(false);
+        levelFailPanel.SetActive(false);
+        Time.timeScale = 1f;
+
+        SetCrouchButtonVisible(false);
+        SetSprintButtonVisible(true);
+        if (GamePlayManager.Instance.player != null && GamePlayManager.Instance.player.Flashlight.HasFlashlight)
+            SetFlashlightButtonVisible(true);
+
+        GamePlayManager.Instance.Revive();
+    }
+
+    /// <summary>No revive after all (timed out, declined or the ad failed): the plain fail panel stays.</summary>
+    void EndReviveOffer()
+    {
+        if (_reviveCountdown != null)
+        {
+            StopCoroutine(_reviveCountdown);
+            _reviveCountdown = null;
+        }
+
+        SetReviveButtonVisible(false);
+        Time.timeScale = 1f;
+        GamePlayManager.Instance.DeclineRevive();
+    }
+
+    void SetReviveButtonVisible(bool visible) => reviveButton.gameObject.SetActive(visible);
+
+    #endregion
 
     public void RateUsClick()
     {
@@ -303,8 +454,11 @@ public class UIManager : Singleton<UIManager>
         AudioManager.Instance.SetBGSetting(true);
         AudioManager.Instance.StartGame();
         AA_AnalyticsManager.Agent.TrackButtonClick("pause");
-        ArcadiaSdkManager.CurrentAdPlacement = "pause_interstitial";
-        ArcadiaSdkManager.Agent.ShowInterstitialAd();
+        if (FirebaseManager.GameSettings.interstitial_on_pause)
+        {
+            ArcadiaSdkManager.CurrentAdPlacement = "pause_interstitial";
+            ArcadiaSdkManager.Agent.ShowInterstitialAd();
+        }
     }
 
     public void ResumeBtn()
@@ -326,6 +480,7 @@ public class UIManager : Singleton<UIManager>
         Time.timeScale = 1;
         KillUiTweens();
         AudioManager.Instance.PlaySFX(SFX.Click);
+        StopReviveOfferForNavigation();
         AA_AnalyticsManager.Agent.TrackLevelAbandon(GamePreference.selectedLevel, "home_button");
         SceneManager.LoadSceneAsync("MainMenu");
     }
@@ -337,9 +492,26 @@ public class UIManager : Singleton<UIManager>
         Time.timeScale = 1;
         KillUiTweens();
         AudioManager.Instance.PlaySFX(SFX.Click);
+        StopReviveOfferForNavigation();
         AA_AnalyticsManager.Agent.TrackLevelRetry(GamePreference.selectedLevel);
-        ArcadiaSdkManager.CurrentAdPlacement = "replay_rewarded";
-        ShowRewardedThenLoadScene();
+
+        // A forced ad on every retry drove players away right after a fail; it's now opt-in remotely.
+        if (FirebaseManager.GameSettings.replay_ad)
+        {
+            ArcadiaSdkManager.CurrentAdPlacement = "replay_rewarded";
+            ShowRewardedThenLoadScene();
+        }
+        else
+        {
+            LoadCurrentScene();
+        }
+    }
+
+    // Leaving the fail panel while the revive offer runs counts as declining it.
+    void StopReviveOfferForNavigation()
+    {
+        if (GamePlayManager.Instance != null && GamePlayManager.Instance.IsAwaitingRevive)
+            EndReviveOffer();
     }
 
     public void NextBtn()

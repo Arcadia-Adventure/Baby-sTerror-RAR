@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 706a2c53d966643cba151d7d54c1a850
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7278551032535661295
+    second: BonusReel_Logo_copy2_0
+  - first:
+      213: -684956912499809196
+    second: BonusReel_Logo_copy2_1
+  - first:
+      213: -520866781242555763
+    second: BonusReel_Logo_copy2_2
+  - first:
+      213: 2380253696649773998
+    second: BonusReel_Logo_copy2_3
+  - first:
+      213: -1898693431463886594
+    second: BonusReel_Logo_copy2_4
+  - first:
+      213: 7542741739894323478
+    second: BonusReel_Logo_copy2_5
+  - first:
+      213: 7157523376503248168
+    second: BonusReel_Logo_copy2_6
+  - first:
+      213: -4259365319766037520
+    second: BonusReel_Logo_copy2_7
+  - first:
+      213: 8478262698650163481
+    second: BonusReel_Logo_copy2_8
+  - first:
+      213: 4970370423797093820
+    second: BonusReel_Logo_copy2_9
+  - first:
+      213: 8709262696316921273
+    second: BonusReel_Logo_copy2_10
+  - first:
+      213: 3432942568443144908
+    second: BonusReel_Logo_copy2_11
+  - first:
+      213: -7758286441169138082
+    second: BonusReel_Logo_copy2_12
+  - first:
+      213: 8276328425791490316
+    second: BonusReel_Logo_copy2_13
+  - first:
+      213: -6029448335408560717
+    second: BonusReel_Logo_copy2_14
+  - first:
+      213: -1035564619078356659
+    second: BonusReel_Logo_copy2_15
+  - first:
+      213: -8099220398717221918
+    second: BonusReel_Logo_copy2_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea37d5c99b920560800000000000000
+      internalID: 7278551032535661295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4542000315b8e76f0800000000000000
+      internalID: -684956912499809196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_2
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 20
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d828cb01c6285c8f0800000000000000
+      internalID: -520866781242555763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 1
+        width: 59
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea3ce10402c580120800000000000000
+      internalID: 2380253696649773998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_4
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 19
+        width: 41
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef04a30426c76a5e0800000000000000
+      internalID: -1898693431463886594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_5
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 63
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619b9e636a33da860800000000000000
+      internalID: 7542741739894323478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 13
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825d708b691a45360800000000000000
+      internalID: 7157523376503248168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_7
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 21
+        width: 39
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb2aba0fc1b3e4c0800000000000000
+      internalID: -4259365319766037520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_8
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 22
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919dc713107d8a570800000000000000
+      internalID: 8478262698650163481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_9
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 19
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb59888f09d4af440800000000000000
+      internalID: 4970370423797093820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_10
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 19
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5e78557448dd870800000000000000
+      internalID: 8709262696316921273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_11
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 20
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccaee56d31344af20800000000000000
+      internalID: 3432942568443144908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_12
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 23
+        width: 37
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e42604697055490800000000000000
+      internalID: -7758286441169138082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_13
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 20
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0905c77adc6bd270800000000000000
+      internalID: 8276328425791490316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_14
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 19
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b507603fa8135ca0800000000000000
+      internalID: -6029448335408560717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_15
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 34
+        width: 23
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d413fd1377fe0a1f0800000000000000
+      internalID: -1035564619078356659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BonusReel_Logo_copy2_16
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 20
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3ccd875f9c99f80800000000000000
+      internalID: -8099220398717221918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BonusReel_Logo_copy2_0: 7278551032535661295
+      BonusReel_Logo_copy2_1: -684956912499809196
+      BonusReel_Logo_copy2_10: 8709262696316921273
+      BonusReel_Logo_copy2_11: 3432942568443144908
+      BonusReel_Logo_copy2_12: -7758286441169138082
+      BonusReel_Logo_copy2_13: 8276328425791490316
+      BonusReel_Logo_copy2_14: -6029448335408560717
+      BonusReel_Logo_copy2_15: -1035564619078356659
+      BonusReel_Logo_copy2_16: -8099220398717221918
+      BonusReel_Logo_copy2_2: -520866781242555763
+      BonusReel_Logo_copy2_3: 2380253696649773998
+      BonusReel_Logo_copy2_4: -1898693431463886594
+      BonusReel_Logo_copy2_5: 7542741739894323478
+      BonusReel_Logo_copy2_6: 7157523376503248168
+      BonusReel_Logo_copy2_7: -4259365319766037520
+      BonusReel_Logo_copy2_8: 8478262698650163481
+      BonusReel_Logo_copy2_9: 4970370423797093820
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

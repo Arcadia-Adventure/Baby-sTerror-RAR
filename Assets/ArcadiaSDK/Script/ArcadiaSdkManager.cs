@@ -355,7 +355,8 @@ public class ArcadiaSdkManager : MonoBehaviour
                 PrintStatus("Banner hidden before App Open Ad");
             }
             
-            adsManager.ShowAppOpen(myGameIds.appOpenAdId);
+            SetShowingFullScreenAd(true);
+            adsManager.ShowAppOpen(myGameIds.appOpenAdId, onFail: () => SetShowingFullScreenAd(false));
         }
     }
     
@@ -521,8 +522,10 @@ public class ArcadiaSdkManager : MonoBehaviour
 
         if (adsManager != null && adsManager.IsInterstitialLoaded(adUnitId))
         {
+            SetShowingFullScreenAd(true);
             adsManager.ShowInterstitial(adUnitId, successCallBack, () =>
             {
+                SetShowingFullScreenAd(false);
                 ShowLoadingScreen(false);
                 failCallBack?.Invoke();
             });
@@ -563,6 +566,7 @@ public class ArcadiaSdkManager : MonoBehaviour
         }
 
         if (CurrentAdPlacement == "unknown") CurrentAdPlacement = "rewarded_generic";
+        AA_AnalyticsManager.Agent.TrackRewarded("accepted", CurrentAdPlacement);
         if (_showRewardedCoroutine != null)
             StopCoroutine(_showRewardedCoroutine);
         _showRewardedCoroutine = StartCoroutine(ShowRewardedWhenReady(successCallBack, failCallBack));
@@ -582,13 +586,17 @@ public class ArcadiaSdkManager : MonoBehaviour
         {
             _rewardedRewardGranted = false;
             _pendingRewardedFail = failCallBack;
+            string placement = CurrentAdPlacement;
+            SetShowingFullScreenAd(true);
             adsManager.ShowRewarded(adUnitId, reward =>
             {
                 _rewardedRewardGranted = true;
                 _pendingRewardedFail = null;
+                AA_AnalyticsManager.Agent.TrackRewarded("granted", placement);
                 successCallBack?.Invoke(reward);
             }, () =>
             {
+                SetShowingFullScreenAd(false);
                 _pendingRewardedFail = null;
                 ShowLoadingScreen(false);
                 failCallBack?.Invoke();
@@ -714,6 +722,7 @@ public class ArcadiaSdkManager : MonoBehaviour
             adUnitId == myGameIds.rewardedVideoAdId ||
             adUnitId == myGameIds.appOpenAdId)
         {
+            SetShowingFullScreenAd(false);
             _lastFullScreenAdShownTime = DateTime.Now;
             PrintStatus($"Fullscreen ad close time recorded: {_lastFullScreenAdShownTime}");
         }
@@ -763,6 +772,24 @@ public class ArcadiaSdkManager : MonoBehaviour
 
     public static string CurrentAdPlacement { get; set; } = "unknown";
     public static int CurrentLevel { get; set; }
+
+    // Set just before an interstitial, rewarded or app open ad is asked to show and cleared when it
+    // closes, so the focus loss it causes isn't mistaken for the player leaving the app. Capped in
+    // case a close callback never arrives.
+    static float _fullScreenAdStartedAt = -1f;
+    const float FullScreenAdMaxSeconds = 120f;
+
+    public static bool IsShowingFullScreenAd =>
+        _fullScreenAdStartedAt >= 0f && Time.realtimeSinceStartup - _fullScreenAdStartedAt < FullScreenAdMaxSeconds;
+
+    static void SetShowingFullScreenAd(bool showing) =>
+        _fullScreenAdStartedAt = showing ? Time.realtimeSinceStartup : -1f;
+
+    /// <summary>A rewarded ad is loaded and allowed, so an offer that needs one can be shown.</summary>
+    public bool IsRewardedReady =>
+        adsManager != null && adsManager.IsInitialized && FirebaseManager.AdsSettings.rewarded
+        && !string.IsNullOrEmpty(myGameIds.rewardedVideoAdId) && myGameIds.rewardedVideoAdId.Length > 1
+        && adsManager.IsRewardedLoaded(myGameIds.rewardedVideoAdId);
 
     public static void PrintStatus(string message)
     {

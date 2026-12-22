@@ -81,6 +81,8 @@ public class HideSpot : WorldInteractable
 
     public override CrosshairState PromptState => CrosshairState.Hide;
 
+    public override string ButtonLabel => Occupied == this ? "Leave" : "Hide";
+
     public override bool CanInteract(PickableItem held, out string prompt)
     {
         if (Occupied == this)
@@ -137,7 +139,7 @@ public class HideSpot : WorldInteractable
         }
 
         player.EnterHide(this);
-        hands.EnterHiding();
+        hands.EnterHiding(this);
 
         NannyStateManager nanny = GamePlayManager.Instance.nanny;
         if (nanny != null && nanny.isActiveAndEnabled)

@@ -29,4 +29,26 @@ public class GameRemoteSettings
     public bool require_internet = true;
     public bool show_update_on_start = true;
     public int rate_us_level = 1;
+
+    // Retention (v43). Each one can be A/B tested from the Firebase console.
+
+    // Show a rewarded ad before every Replay. Off: Replay reloads straight away.
+    public bool replay_ad = false;
+    // Show an interstitial when the Pause button is pressed.
+    public bool interstitial_on_pause = false;
+
+    // On death, offer to revive for a rewarded ad before the level fails.
+    public bool revive_enabled = true;
+    public int revives_per_night = 1;
+    // Seconds the revive offer waits before it counts as declined.
+    public int revive_countdown = 5;
+
+    // After this many fails on the same night, slow the Nanny and give a free hint. 0 = off.
+    public int assist_after_fails = 2;
+    public float assist_speed_mult = 0.9f;
+
+    // Win screen counts down this many seconds, then starts the next night. 0 = off.
+    public int auto_next_seconds = 0;
+    // Main menu Play goes straight into the next unplayed night instead of level select.
+    public bool play_opens_next_night = true;
 }

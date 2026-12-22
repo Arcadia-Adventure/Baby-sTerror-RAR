@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Ommy.Prefs;
+using UnityEngine;
 using UnityEngine.Events;
 
 public class AA_AnalyticsManager : MonoBehaviour
@@ -54,15 +55,43 @@ public class AA_AnalyticsManager : MonoBehaviour
         FirebaseManager.LogLevelStartEvent(levelNo);
         GameAnalyticsManager.GameStartAnalytics(levelNo);
     }
-    public void GameFailAnalytics(int levelNo)
+    /// <param name="failCause">What killed the player, e.g. nanny_hit or pulled_from_hiding.</param>
+    public void GameFailAnalytics(int levelNo, string failCause = "unknown")
     {
-        FirebaseManager.LogLevelFailEvent(levelNo);
+        FirebaseManager.LogLevelFailEvent(levelNo, LevelEndDetails(
+            new Firebase.Analytics.Parameter("fail_cause", failCause ?? "unknown")));
         GameAnalyticsManager.GameFailAnalytics(levelNo);
+        GameAnalyticsManager.DesignEvent("level:fail_cause:" + levelNo + ":" + (failCause ?? "unknown"));
     }
     public void GameCompleteAnalytics(int levelNo)
     {
-        FirebaseManager.LogLevelCompleteEvent(levelNo);
+        FirebaseManager.LogLevelCompleteEvent(levelNo, LevelEndDetails());
         GameAnalyticsManager.GameCompleteAnalytics(levelNo);
+        SetUserProperties();
+    }
+
+    // How the attempt went, sent with both level_fail and level_complete.
+    static Firebase.Analytics.Parameter[] LevelEndDetails(params Firebase.Analytics.Parameter[] extra)
+    {
+        var details = new System.Collections.Generic.List<Firebase.Analytics.Parameter>
+        {
+            new Firebase.Analytics.Parameter("time_in_level", (int)AnalyticsTracker.TimeSinceLevel),
+            new Firebase.Analytics.Parameter("objective_index", AnalyticsTracker.CurrentObjectiveIndex),
+            new Firebase.Analytics.Parameter("attempt", AnalyticsTracker.LevelAttempt),
+            new Firebase.Analytics.Parameter("fail_count", AnalyticsTracker.LevelFailCount),
+            new Firebase.Analytics.Parameter("hints_used", AnalyticsTracker.HintsUsedThisLevel),
+            new Firebase.Analytics.Parameter("revived", AnalyticsTracker.RevivesThisLevel)
+        };
+        details.AddRange(extra);
+        return details.ToArray();
+    }
+
+    /// <summary>Lets retention and funnels be split by how far and how often someone plays.</summary>
+    public void SetUserProperties()
+    {
+        FirebaseManager.SetUserProperty("max_night_reached", (GamePreference.openLevels + 1).ToString());
+        FirebaseManager.SetUserProperty("total_sessions", AnalyticsTracker.TotalSessions.ToString());
+        FirebaseManager.SetUserProperty("is_payer", AnalyticsTracker.IsPayer() ? "1" : "0");
     }
     public void CustomEvent(string param, string value)
     {
@@ -109,14 +138,44 @@ public class AA_AnalyticsManager : MonoBehaviour
         GameAnalyticsManager.DesignEvent("objective:stalled:" + level + ":" + objectiveIndex, elapsedSeconds);
     }
 
+    // The fail itself is logged when it happens (GameFailAnalytics), so a retry must not log another.
     public void TrackLevelRetry(int level)
     {
-        AnalyticsTracker.OnLevelRetry();
         FirebaseManager.LogDesignEvent("level_retry",
             new Firebase.Analytics.Parameter("level", level),
-            new Firebase.Analytics.Parameter("fail_count", AnalyticsTracker.LevelFailCount));
-        GameAnalyticsManager.GameFailAnalytics(level);
+            new Firebase.Analytics.Parameter("fail_count", AnalyticsTracker.LevelFailCount),
+            new Firebase.Analytics.Parameter("attempt", AnalyticsTracker.LevelAttempt));
         GameAnalyticsManager.DesignEvent("level:retry:" + level, AnalyticsTracker.LevelFailCount);
+    }
+
+    public void TrackLevelRevive(int level)
+    {
+        FirebaseManager.LogDesignEvent("level_revive",
+            new Firebase.Analytics.Parameter("level", level),
+            new Firebase.Analytics.Parameter("objective_index", AnalyticsTracker.CurrentObjectiveIndex),
+            new Firebase.Analytics.Parameter("time_in_level", (int)AnalyticsTracker.TimeSinceLevel));
+        GameAnalyticsManager.DesignEvent("level:revive:" + level);
+    }
+
+    /// <summary>Adaptive help kicked in because the player kept failing this night.</summary>
+    public void TrackAssistApplied(int level, int failCount)
+    {
+        FirebaseManager.LogDesignEvent("assist_applied",
+            new Firebase.Analytics.Parameter("level", level),
+            new Firebase.Analytics.Parameter("fail_count", failCount));
+        GameAnalyticsManager.DesignEvent("level:assist:" + level, failCount);
+    }
+
+    /// <summary>
+    /// Rewarded funnel. Stages: offered (the choice was put on screen), accepted (the player asked
+    /// for the ad), granted (the ad paid out the reward).
+    /// </summary>
+    public void TrackRewarded(string stage, string placement)
+    {
+        FirebaseManager.LogDesignEvent("rewarded_" + stage,
+            new Firebase.Analytics.Parameter("placement", placement),
+            new Firebase.Analytics.Parameter("level", AnalyticsTracker.CurrentLevel));
+        GameAnalyticsManager.DesignEvent("rewarded:" + stage + ":" + placement);
     }
 
     public void TrackLevelAbandon(int level, string reason)

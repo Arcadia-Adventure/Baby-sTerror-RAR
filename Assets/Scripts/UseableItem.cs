@@ -1,7 +1,8 @@
 using UnityEngine;
 public class UseableItem : PickableItem
 {
-    public Sprite useSprite;
+    [Tooltip("Text on the Use button while holding this.")]
+    public string useLabel = "Use";
     void OnEnable()
     {
         OnPick.AddListener(OnPickDevice);
@@ -14,12 +15,11 @@ public class UseableItem : PickableItem
     }
     public virtual void OnPickDevice()
     {
-        if(useSprite)UIManager.Instance.useDevice.SetSprite(useSprite);
-        UIManager.Instance.SetUseDeviceButtonVisible(true);
+        UIManager.Instance.SetUseDeviceButton(true, useLabel);
     }
     public virtual void OnDropDevice()
     {
-        UIManager.Instance.SetUseDeviceButtonVisible(false);
+        UIManager.Instance.SetUseDeviceButton(false);
     }
     public virtual void UseDevice()
     {

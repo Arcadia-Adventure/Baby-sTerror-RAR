@@ -50,9 +50,6 @@ public class NannyAudioController : MonoBehaviour
             if (sound != NannySound.None && (!_clipLookup.TryGetValue(sound, out var clip) || clip == null))
                 Debug.LogError($"[NannyAudioController] No clip for {sound} in Audio Entries, so it never plays.", this);
         }
-
-        if (footStepSource.clip == null)
-            Debug.LogError("[NannyAudioController] The footstep source's AudioSource has no clip, so her footsteps are silent.", footStepSource);
     }
 
     public void Play(NannySound sound)

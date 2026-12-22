@@ -211,7 +211,7 @@ public class PickDropController : Singleton<PickDropController>
 
         bool usable = world.CanInteract(heldPickable, out string prompt);
         UIManager.Instance.SetCrosshair(usable ? world.PromptState : CrosshairState.None, prompt);
-        UIManager.Instance.SetInteractButton(usable, world.buttonSprite);
+        UIManager.Instance.SetInteractButton(usable, world.ButtonLabel);
     }
 
     void HandleDropPointDetection(DropPoint drop)
@@ -288,15 +288,15 @@ public class PickDropController : Singleton<PickDropController>
     #region Hiding
 
     /// <summary>Called by HideSpot: clears what's in reach and turns the Interact button into Leave.</summary>
-    public void EnterHiding()
+    public void EnterHiding(HideSpot spot)
     {
         ClearDetection();
         _hiding = true;
         UIManager.Instance.SetPickButtonVisible(false);
-        UIManager.Instance.SetUseDeviceButtonVisible(false);
+        UIManager.Instance.SetUseDeviceButton(false);
         UIManager.Instance.SetCrouchButtonVisible(false);
         UIManager.Instance.SetSprintButtonVisible(false);
-        UIManager.Instance.SetInteractButton(true, UIManager.Instance.exitHideSprite);
+        UIManager.Instance.SetInteractButton(true, spot.ButtonLabel);
         UIManager.Instance.SetCrosshair(CrosshairState.None, null);
     }
 
@@ -304,7 +304,6 @@ public class PickDropController : Singleton<PickDropController>
     {
         _hiding = false;
         UIManager.Instance.SetInteractButton(false);
-        UIManager.Instance.SetCrouchButtonVisible(true);
         UIManager.Instance.SetSprintButtonVisible(true);
         if (heldPickable != null)
             UIManager.Instance.SetPickButtonVisible(true);

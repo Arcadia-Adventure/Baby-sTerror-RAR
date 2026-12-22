@@ -13,6 +13,12 @@ public class HintManager : Singleton<HintManager>
 
     LevelSceneSetup[] _setups;
 
+    // The hint the player paid for stays up until the task changes, and moves with it (see Update).
+    bool _hintShown;
+    // Can be a drop point's indicator that no level lists in its taskHints, so it's tracked to switch off.
+    GameObject _activeIndicator;
+    PickableItem _lastHeld;
+
     protected override void Awake()
     {
         base.Awake();
@@ -21,6 +27,27 @@ public class HintManager : Singleton<HintManager>
         _setups = LevelSceneSetup.FindAll();
         DeactiveAllIndicators();
     }
+
+    // Picking something up or putting it down can move the current hint (see AimAwayFromHeldItem),
+    // so a hint already on screen follows it.
+    void Update()
+    {
+        PickableItem held = HeldItem;
+        if (held == _lastHeld)
+            return;
+
+        _lastHeld = held;
+        int level = GamePreference.selectedLevel - 1;
+        int task = ObjectiveUIController.Instance.CurrentTaskIndex;
+        if (_hintShown)
+            ActivateIndicator(level, task);
+        if (_hintShown || AutoTrailOn)
+            RetargetTrail(level, task);
+    }
+
+    static PickableItem HeldItem => PickDropController.Instance.heldPickable;
+
+    static bool AutoTrailOn => LevelConfigLoader.GetLevelData(GamePreference.selectedLevel).showFootstepTrail;
 
     IEnumerator Start()
     {
@@ -40,8 +67,7 @@ public class HintManager : Singleton<HintManager>
 
     void StartAutoTrail()
     {
-        var levelData = LevelConfigLoader.GetLevelData(GamePreference.selectedLevel);
-        if (levelData == null || !levelData.showFootstepTrail || !HasCurrentHint())
+        if (!AutoTrailOn || !HasCurrentHint())
             return;
 
         StartTrailToHint(GamePreference.selectedLevel - 1, ObjectiveUIController.Instance.CurrentTaskIndex);
@@ -53,6 +79,7 @@ public class HintManager : Singleton<HintManager>
         int task = ObjectiveUIController.Instance.CurrentTaskIndex;
         ActivateIndicator(level, task);
         StartTrailToHint(level, task);
+        _hintShown = true;
     }
 
     public bool HasCurrentHint() =>
@@ -67,6 +94,7 @@ public class HintManager : Singleton<HintManager>
 
     public void UpdateHint()
     {
+        _hintShown = false;
         DeactiveAllIndicators();
         if (footStepTrail != null)
             footStepTrail.StopTrail();
@@ -78,6 +106,7 @@ public class HintManager : Singleton<HintManager>
         var indicator = GetIndicator(level, task);
         if (indicator != null)
             indicator.SetActive(true);
+        _activeIndicator = indicator;
     }
 
     public bool IsIndicatorActivated(int level, int task = 0)
@@ -88,6 +117,12 @@ public class HintManager : Singleton<HintManager>
 
     public void DeactiveAllIndicators()
     {
+        if (_activeIndicator != null)
+        {
+            _activeIndicator.SetActive(false);
+            _activeIndicator = null;
+        }
+
         if (_setups == null)
             return;
 
@@ -127,6 +162,16 @@ public class HintManager : Singleton<HintManager>
         footStepTrail.StartTrail(destination);
     }
 
+    // Restarting the trail wipes its footsteps, so leave it be if it's already headed there.
+    void RetargetTrail(int level, int task)
+    {
+        Transform destination = GetHintDestination(level, task);
+        if (destination == null || (footStepTrail.IsTrailing && footStepTrail.destination == destination))
+            return;
+
+        footStepTrail.StartTrail(destination);
+    }
+
     Transform GetHintDestination(int level, int task)
     {
         var indicator = GetIndicator(level, task);
@@ -149,22 +194,60 @@ public class HintManager : Singleton<HintManager>
             if (setup == null || setup.LevelNumber != level + 1)
                 continue;
 
+            TaskType taskType = TaskTypeOf(setup, task);
+
             // "Find the pieces": point at the nearest piece still lying around, not a fixed one
             // that may already be picked up.
-            if (IsCollectTask(setup, task) && TryNearestPieceHint(setup, out GameObject pieceHint))
+            if (taskType == TaskType.CollectPieces && TryNearestPieceHint(setup, out GameObject pieceHint))
                 return pieceHint;
 
-            return setup.GetTaskHint(task);
+            return AimAwayFromHeldItem(setup.GetTaskHint(task), taskType);
         }
 
         return null;
     }
 
-    static bool IsCollectTask(LevelSceneSetup setup, int task)
+    // task is past the end once every task is done.
+    static TaskType TaskTypeOf(LevelSceneSetup setup, int task)
     {
-        TaskData[] tasks = setup.definition != null ? setup.definition.tasks : null;
-        return tasks != null && task >= 0 && task < tasks.Length && tasks[task] != null
-               && tasks[task].taskType == TaskType.CollectPieces;
+        TaskData[] tasks = setup.definition.tasks;
+        return task < tasks.Length ? tasks[task].taskType : TaskType.None;
+    }
+
+    /// <summary>
+    /// Tasks like "take the baby to the washroom" or "find the diaper and change the baby" hint at
+    /// the item. Once it's in the player's hands that hint shows nothing (the marker is in their arms
+    /// and the trail has already arrived), so point at where the item goes instead.
+    /// </summary>
+    static GameObject AimAwayFromHeldItem(GameObject hint, TaskType taskType)
+    {
+        PickableItem held = HeldItem;
+        if (hint == null || held == null || !hint.transform.IsChildOf(held.transform))
+            return hint;
+
+        GameObject destination = held is BabyController
+            ? DropPointIndicator(taskType)
+            : BabyIndicatorFor(held);
+        return destination != null ? destination : hint;
+    }
+
+    /// <summary>The indicator on the drop point that completes this task, e.g. the washroom's.</summary>
+    static GameObject DropPointIndicator(TaskType taskType)
+    {
+        foreach (DropPoint point in GamePlayManager.Instance.allDropPoints)
+        {
+            if (point.onDropTaskType == taskType && point.gameObject.activeInHierarchy)
+                return point.GetComponentInChildren<HUDNavigationElement>(true).gameObject;
+        }
+
+        return null;
+    }
+
+    /// <summary>The baby's indicator, when the item in hand is the one the baby is waiting for.</summary>
+    static GameObject BabyIndicatorFor(PickableItem item)
+    {
+        BabyController baby = BabyController.Instance;
+        return baby.requireItem == item.itemType ? baby.hUDNavigationElement.gameObject : null;
     }
 
     static bool TryNearestPieceHint(LevelSceneSetup setup, out GameObject hint)

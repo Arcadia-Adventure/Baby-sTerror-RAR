@@ -160,6 +160,21 @@ public class PlayerController : MonoBehaviour
             rb.isKinematic = true;
         }
     }
+    /// <summary>Undoes StopMovement, e.g. after a revive: walking, looking and physics come back.</summary>
+    public void ResumeMovement()
+    {
+        if (firstPersonController != null)
+        {
+            firstPersonController.playerCanMove = true;
+            firstPersonController.cameraCanMove = true;
+        }
+
+        if (rb == null)
+            rb = GetComponent<Rigidbody>();
+        if (rb != null)
+            rb.isKinematic = false;
+    }
+
     /// <summary>Swings the camera onto the target's position and keeps it there while it moves, e.g. the Nanny's face.</summary>
     public void ForceLookAt(Transform target, float duration = -1f)
     {

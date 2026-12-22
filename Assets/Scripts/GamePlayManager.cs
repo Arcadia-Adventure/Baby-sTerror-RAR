@@ -53,6 +53,15 @@ public class GamePlayManager : Singleton<GamePlayManager>
     LevelRunner _runner;
     bool _levelEnded;
 
+    // Revive: between the death and the player's choice the level is neither failed nor running.
+    const float ReviveInvulnerableSeconds = 2f;
+    bool _awaitingRevive;
+    int _revivesUsed;
+    string _pendingFailCause;
+
+    /// <summary>The player is dead and being offered a revive; the level hasn't failed yet.</summary>
+    public bool IsAwaitingRevive => _awaitingRevive;
+
     #region Editor Setup
 
     /// <summary>
@@ -183,6 +192,9 @@ public class GamePlayManager : Singleton<GamePlayManager>
         CurrentSetup.gameObject.SetActive(true);
 
         ResetHouse();
+        // Before the runner, so the fail streak is known when the Nanny gets configured.
+        AnalyticsTracker.OnLevelStart(Level);
+        ApplyAssistIfStuck();
         _runner = new LevelRunner(new LevelContext(CurrentLevel, CurrentSetup, this));
         _runner.Start();
 
@@ -190,9 +202,47 @@ public class GamePlayManager : Singleton<GamePlayManager>
         ArcadiaSdkManager.CurrentAdPlacement = "gameplay_banner";
         ArcadiaSdkManager.Agent.ShowBanner(BannerScreen.Gameplay);
         ArcadiaSdkManager.Agent.PrepareInterstitial();
-        AnalyticsTracker.OnLevelStart(Level);
+        if (CanOfferRevive())
+            ArcadiaSdkManager.Agent.PrepareRewarded();
         AA_AnalyticsManager.Agent.TrackScreenView("gameplay");
         AA_AnalyticsManager.Agent.GameStartAnalytics(Level);
+    }
+
+    const string AssistHintKeyPrefix = "AA_AssistHint_";
+
+    /// <summary>Assist starts once the fail streak reaches the threshold; 0 or less turns it off.</summary>
+    public static bool ShouldAssist(int failCount, int assistAfterFails) =>
+        assistAfterFails > 0 && failCount >= assistAfterFails;
+
+    /// <summary>A bad remote value can't make her faster or crawl to a stop.</summary>
+    public static float AssistSpeedScale(float remoteMultiplier) => Mathf.Clamp(remoteMultiplier, 0.5f, 1f);
+
+    /// <summary>
+    /// Adaptive difficulty: after assist_after_fails fails in a row on this night, she moves a little
+    /// slower and the player gets one free hint (once per night), so a wall doesn't end the game.
+    /// </summary>
+    void ApplyAssistIfStuck()
+    {
+        GameRemoteSettings settings = FirebaseManager.GameSettings;
+        int fails = AnalyticsTracker.LevelFailCount;
+        if (!ShouldAssist(fails, settings.assist_after_fails))
+            return;
+
+        if (nanny != null)
+            nanny.SpeedScale = AssistSpeedScale(settings.assist_speed_mult);
+
+        string hintKey = AssistHintKeyPrefix + Level;
+        if (PlayerPrefs.GetInt(hintKey, 0) == 0)
+        {
+            PlayerPrefs.SetInt(hintKey, 1);
+            GamePreference.hintCount++;
+            // The button may already have drawn its count this frame.
+            HintButton hintButton = FindFirstObjectByType<HintButton>();
+            if (hintButton != null)
+                hintButton.UpdateHintCountText();
+        }
+
+        AA_AnalyticsManager.Agent.TrackAssistApplied(Level, fails);
     }
 
     void PlacePlayer(Transform spawnPoint)
@@ -256,8 +306,12 @@ public class GamePlayManager : Singleton<GamePlayManager>
             int currentOpen = GamePreference.openLevels;
             if (currentOpen < LevelConfigLoader.LevelCount - 1 && Level == currentOpen + 1)
                 GamePreference.openLevels = currentOpen + 1;
+            // openLevels stops at the last night, so this is how the menu knows the story is done.
+            if (LevelConfigLoader.Database.GetNext(Level) == null)
+                GamePreference.gameFinished = true;
 
             AA_AnalyticsManager.Agent.GameCompleteAnalytics(Level);
+            AnalyticsTracker.OnLevelCompleted(Level);
             int rateUsLevel = FirebaseManager.GameSettings.rate_us_level;
             if (rateUsLevel > 0 && Level == rateUsLevel)
                 ArcadiaSdkManager.Agent.ShowRateUs();
@@ -267,18 +321,86 @@ public class GamePlayManager : Singleton<GamePlayManager>
     /// <summary>Fired when the player is killed, so UI and audio can react without a hard reference.</summary>
     public static event Action OnLevelFailed;
 
-    public void LevelFailed()
+    // Delayed so the death camera on the Nanny reads before a panel covers it.
+    const float FailPanelDelay = 2.5f;
+
+    /// <summary>Called by PlayerHealth on death: offers a revive if one is available, else fails.</summary>
+    public void PlayerDied(string failCause)
+    {
+        if (_levelEnded || _awaitingRevive) return;
+
+        if (!CanOfferRevive() || !ArcadiaSdkManager.Agent.IsRewardedReady)
+        {
+            LevelFailed(failCause);
+            return;
+        }
+
+        _awaitingRevive = true;
+        _pendingFailCause = failCause;
+        TweenUtilities.DelayedCall(FailPanelDelay, () =>
+        {
+            if (_awaitingRevive)
+                UIManager.Instance.ShowReviveOffer();
+        }, this);
+    }
+
+    bool CanOfferRevive()
+    {
+        GameRemoteSettings settings = FirebaseManager.GameSettings;
+        return settings.revive_enabled && _revivesUsed < settings.revives_per_night
+            && ArcadiaSdkManager.Agent != null && FirebaseManager.AdsSettings.rewarded;
+    }
+
+    /// <summary>The revive ad paid out: back on your feet, with the Nanny knocked down to give a head start.</summary>
+    public void Revive()
+    {
+        if (!_awaitingRevive) return;
+        _awaitingRevive = false;
+        _revivesUsed++;
+
+        PlayerHealth health = player.Health;
+        if (health != null)
+            health.Revive(ReviveInvulnerableSeconds);
+        player.ReleaseForcedLook(restoreCameraControl: false);
+        player.ResumeMovement();
+
+        if (nanny != null && nanny.CanBeHurt)
+            nanny.KnockDown();
+
+        AnalyticsTracker.OnRevived();
+        AA_AnalyticsManager.Agent.TrackLevelRevive(Level);
+    }
+
+    /// <summary>The revive was declined or timed out (the fail panel is already showing).</summary>
+    public void DeclineRevive()
+    {
+        if (!_awaitingRevive) return;
+        _awaitingRevive = false;
+        FailLevel(_pendingFailCause, showPanelAfter: -1f);
+    }
+
+    public void LevelFailed() => LevelFailed(PlayerHealth.CauseNannyHit);
+
+    public void LevelFailed(string failCause)
+    {
+        _awaitingRevive = false;
+        FailLevel(failCause, showPanelAfter: FailPanelDelay);
+    }
+
+    /// <param name="showPanelAfter">Seconds until the fail panel opens, or negative if it's already open.</param>
+    void FailLevel(string failCause, float showPanelAfter)
     {
         if (_levelEnded) return;
         _levelEnded = true;
 
         _runner?.End(won: false);
 
-        AA_AnalyticsManager.Agent.GameFailAnalytics(Level);
+        AnalyticsTracker.OnLevelFailed(Level);
+        AA_AnalyticsManager.Agent.GameFailAnalytics(Level, failCause);
         OnLevelFailed?.Invoke();
 
-        // Delayed so the unconscious collapse animation reads before the panel covers it.
-        TweenUtilities.DelayedCall(2.5f, () => UIManager.Instance.LevelFailed(), this);
+        if (showPanelAfter >= 0f)
+            TweenUtilities.DelayedCall(showPanelAfter, () => UIManager.Instance.LevelFailed(), this);
     }
 
     void OnTaskReceived(TaskType taskType) => _runner?.TaskCompleted(taskType);

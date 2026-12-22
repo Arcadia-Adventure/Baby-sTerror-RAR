@@ -238,42 +238,42 @@ public class FirebaseManager : MonoBehaviour
         });
     }
 
-    public static void LogLevelFailEvent(int level, int score = -1)
+    public static void LogLevelFailEvent(int level, params Parameter[] details)
+    {
+        LogLevelEnd("level_fail", level, success: 0, details);
+    }
+
+    public static void LogLevelCompleteEvent(int level, params Parameter[] details)
+    {
+        LogLevelEnd("level_complete", level, success: 1, details);
+    }
+
+    // Logs the named event plus the standard level_end, both carrying the same details
+    // (time in level, attempt, fail cause...) so either can be used to build a funnel.
+    static void LogLevelEnd(string eventName, int level, int success, Parameter[] details)
     {
         LogWhenReady(() =>
         {
-            FirebaseAnalytics.LogEvent("level_fail",
+            var common = new List<Parameter>
+            {
                 new Parameter(FirebaseAnalytics.ParameterLevel, level),
                 new Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level),
-                new Parameter(FirebaseAnalytics.ParameterScore, score),
-                new Parameter(LevelDesignParameter, LevelDesignVersion));
+                new Parameter(LevelDesignParameter, LevelDesignVersion)
+            };
+            if (details != null)
+                common.AddRange(details);
 
-            FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventLevelEnd,
-                new Parameter(FirebaseAnalytics.ParameterLevel, level),
-                new Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level),
-                new Parameter(FirebaseAnalytics.ParameterSuccess, 0),
-                new Parameter(FirebaseAnalytics.ParameterScore, score),
-                new Parameter(LevelDesignParameter, LevelDesignVersion));
+            FirebaseAnalytics.LogEvent(eventName, common.ToArray());
+
+            common.Add(new Parameter(FirebaseAnalytics.ParameterSuccess, success));
+            FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventLevelEnd, common.ToArray());
         });
     }
 
-    public static void LogLevelCompleteEvent(int level, int score = -1)
+    /// <summary>Firebase caps user property values at 36 characters.</summary>
+    public static void SetUserProperty(string name, string value)
     {
-        LogWhenReady(() =>
-        {
-            FirebaseAnalytics.LogEvent("level_complete",
-                new Parameter(FirebaseAnalytics.ParameterLevel, level),
-                new Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level),
-                new Parameter(FirebaseAnalytics.ParameterScore, score),
-                new Parameter(LevelDesignParameter, LevelDesignVersion));
-
-            FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventLevelEnd,
-                new Parameter(FirebaseAnalytics.ParameterLevel, level),
-                new Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level),
-                new Parameter(FirebaseAnalytics.ParameterSuccess, 1),
-                new Parameter(FirebaseAnalytics.ParameterScore, score),
-                new Parameter(LevelDesignParameter, LevelDesignVersion));
-        });
+        LogWhenReady(() => FirebaseAnalytics.SetUserProperty(name, value));
     }
 
     public static void LogScreenView(string screenName)

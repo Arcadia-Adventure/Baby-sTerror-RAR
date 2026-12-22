@@ -6,6 +6,8 @@ public class HintButton : BaseButton
 {
     public int HintCount => GamePreference.hintCount;
     public TMP_Text hintCountText;
+    const string HintPlacement = "hint_rewarded";
+    bool _adOfferLogged;
     private void Start() 
     {
         UpdateHintCountText();
@@ -15,7 +17,15 @@ public class HintButton : BaseButton
         hintCountText.text = HintCount > 0 ? HintCount.ToString() : "AD";
         hintCountText.color = HintCount > 0 ? Color.white : Color.yellow;
         if (HintCount <= 0 && ArcadiaSdkManager.Agent != null)
+        {
             ArcadiaSdkManager.Agent.PrepareRewarded();
+            // Once per level: the button now offers an ad for a hint.
+            if (!_adOfferLogged)
+            {
+                _adOfferLogged = true;
+                AA_AnalyticsManager.Agent.TrackRewarded("offered", HintPlacement);
+            }
+        }
     }
     public override void OnClick()
     {
@@ -27,7 +37,7 @@ public class HintButton : BaseButton
     }
     public void RechargeAndShowHint()
     {
-        ArcadiaSdkManager.CurrentAdPlacement = "hint_rewarded";
+        ArcadiaSdkManager.CurrentAdPlacement = HintPlacement;
         ArcadiaSdkManager.Agent.ShowRewardedAd((int x) =>
         {
             GamePreference.hintCount++;
@@ -40,6 +50,7 @@ public class HintButton : BaseButton
         //if(HintManager.Instance.IsCurrentHintActive()) return;   
         HintManager.Instance.ShowCurrentHint();
         GamePreference.hintCount--;
+        AnalyticsTracker.OnHintUsed();
         UpdateHintCountText();
     }
 }

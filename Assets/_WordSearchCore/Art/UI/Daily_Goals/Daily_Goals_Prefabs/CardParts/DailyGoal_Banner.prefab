@@ -1,0 +1,1241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3207745074771750346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 12809952216053149}
+  - component: {fileID: 8016967687447928882}
+  - component: {fileID: 4032958871450725576}
+  - component: {fileID: 4027463963858469011}
+  m_Layer: 0
+  m_Name: BG
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &12809952216053149
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3207745074771750346}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8151584930380726638}
+  m_Father: {fileID: 6911227833600494260}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -263}
+  m_SizeDelta: {x: 480, y: 721.15076}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8016967687447928882
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3207745074771750346}
+  m_CullTransparentMesh: 0
+--- !u!114 &4032958871450725576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3207745074771750346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 4886d81b994e8164f92540ddf598c428, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4027463963858469011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3207745074771750346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShowMaskGraphic: 0
+--- !u!1 &6619016114671506295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1753196337079380858}
+  m_Layer: 0
+  m_Name: Banner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1753196337079380858
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619016114671506295}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8988652953406474468}
+  m_Father: {fileID: 6911227833600494260}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 690, y: 256}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &6911227833600494261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6911227833600494260}
+  - component: {fileID: 6911227833600494263}
+  m_Layer: 0
+  m_Name: DailyGoal_Banner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6911227833600494260
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6911227833600494261}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 12809952216053149}
+  - {fileID: 1753196337079380858}
+  - {fileID: 7984041496119319729}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 465, y: 200}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!225 &6911227833600494263
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6911227833600494261}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!1 &7176942412080062465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7984041496119319729}
+  - component: {fileID: 2763276738920509024}
+  - component: {fileID: 4042040082371768099}
+  m_Layer: 0
+  m_Name: TextMeshPro UI TextFx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7984041496119319729
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7176942412080062465}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6911227833600494260}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 28}
+  m_SizeDelta: {x: -39.999992, y: -79.44908}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2763276738920509024
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7176942412080062465}
+  m_CullTransparentMesh: 0
+--- !u!114 &4042040082371768099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7176942412080062465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 852aa1d03a7984fa9b1f6ef46211634d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Hide & Seek
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: f7c2a83529d604bae97716bbb18ee61a, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 68a860ea36fbd4bb2a09ba7b15c69a75, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 55
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 55
+  m_fontStyle: 17
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+  m_animation_manager:
+    m_master_animations: []
+    m_begin_on_start: 0
+    m_on_finish_action: 0
+    m_animation_speed_factor: 1
+    m_begin_delay: 0
+    m_animate_per: 0
+    m_time_type: 0
+    m_letters:
+    - m_base_vertices:
+      - {x: -181.71936, y: -26.033337, z: 0}
+      - {x: -181.71936, y: 22.86854, z: 0}
+      - {x: -137.51541, y: 22.86854, z: 0}
+      - {x: -137.51541, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: -172.14006, y: -26.95757, z: -0.000003929277}
+      - {x: -183.04195, y: 20.713623, z: 0.000002574112}
+      - {x: -139.95045, y: 30.56818, z: 0.000003929277}
+      - {x: -129.04857, y: -17.103012, z: -0.000002574112}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 0
+      m_width: 44.20395
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 0
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: -159.61739, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: -183.04195, y: 20.713623, z: 0.000002574112}
+      m_active_anchor_offset_upper_center: {x: -161.4962, y: 25.640902, z: 0.0000032516946}
+      m_active_anchor_offset_upper_right: {x: -139.95045, y: 30.56818, z: 0.000003929277}
+      m_active_anchor_offset_middle_left: {x: -177.591, y: -3.121973, z: -0.00000067758265}
+      m_active_anchor_offset_middle_center: {x: -156.04526, y: 1.8053055, z: 0}
+      m_active_anchor_offset_middle_right: {x: -134.49951, y: 6.732584, z: 0.00000067758265}
+      m_active_anchor_offset_lower_left: {x: -172.14006, y: -26.95757, z: -0.000003929277}
+      m_active_anchor_offset_lower_center: {x: -150.59431, y: -22.03029, z: -0.0000032516946}
+      m_active_anchor_offset_lower_right: {x: -129.04857, y: -17.103012, z: -0.000002574112}
+    - m_base_vertices:
+      - {x: -135.29593, y: -26.033337, z: 0}
+      - {x: -135.29593, y: 22.86854, z: 0}
+      - {x: -117.71541, y: 22.86854, z: 0}
+      - {x: -117.71541, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: -128.48225, y: -17.23912, z: 0.000001693486}
+      - {x: -137.50705, y: 30.822786, z: -0.000002131036}
+      - {x: -120.2285, y: 34.067253, z: -0.0000016934863}
+      - {x: -111.203705, y: -13.994652, z: 0.0000021310354}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 1
+      m_width: 17.58052
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 0
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: -126.50566, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: -137.50705, y: 30.822784, z: -0.0000021310357}
+      m_active_anchor_offset_upper_center: {x: -128.86778, y: 32.44502, z: -0.000001912261}
+      m_active_anchor_offset_upper_right: {x: -120.22851, y: 34.067253, z: -0.0000016934862}
+      m_active_anchor_offset_middle_left: {x: -132.99466, y: 6.791833, z: -0.00000021877497}
+      m_active_anchor_offset_middle_center: {x: -124.355385, y: 8.414066, z: -1.7053026e-13}
+      m_active_anchor_offset_middle_right: {x: -115.71611, y: 10.0363, z: 0.00000021877463}
+      m_active_anchor_offset_lower_left: {x: -128.48227, y: -17.23912, z: 0.0000016934858}
+      m_active_anchor_offset_lower_center: {x: -119.84299, y: -15.616886, z: 0.0000019122606}
+      m_active_anchor_offset_lower_right: {x: -111.20371, y: -13.994653, z: 0.0000021310354}
+    - m_base_vertices:
+      - {x: -115.553215, y: -26.033337, z: 0}
+      - {x: -115.553215, y: 22.86854, z: 0}
+      - {x: -69.149254, y: 22.86854, z: 0}
+      - {x: -69.149254, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: -111.021706, y: -13.624241, z: 0.00000267833}
+      - {x: -117.87935, y: 34.79442, z: -0.0000025769302}
+      - {x: -71.93392, y: 41.301773, z: -0.00000267833}
+      - {x: -65.07628, y: -7.116884, z: 0.0000025769302}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 2
+      m_width: 46.40396
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 0
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: -92.351234, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: -117.87935, y: 34.79442, z: -0.0000025769305}
+      m_active_anchor_offset_upper_center: {x: -94.90663, y: 38.048096, z: -0.0000026276302}
+      m_active_anchor_offset_upper_right: {x: -71.933914, y: 41.301773, z: -0.00000267833}
+      m_active_anchor_offset_middle_left: {x: -114.45053, y: 10.585089, z: 0.000000050699896}
+      m_active_anchor_offset_middle_center: {x: -91.47781, y: 13.838766, z: 0}
+      m_active_anchor_offset_middle_right: {x: -68.5051, y: 17.092443, z: -0.000000050699896}
+      m_active_anchor_offset_lower_left: {x: -111.02171, y: -13.624241, z: 0.00000267833}
+      m_active_anchor_offset_lower_center: {x: -88.048996, y: -10.3705635, z: 0.0000026276302}
+      m_active_anchor_offset_lower_right: {x: -65.07628, y: -7.116886, z: 0.0000025769305}
+    - m_base_vertices:
+      - {x: -70.28707, y: -26.033337, z: 0}
+      - {x: -70.28707, y: 22.86854, z: 0}
+      - {x: -33.75447, y: 22.86854, z: 0}
+      - {x: -33.75447, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: -68.66479, y: -7.647724, z: -0.0000033082986}
+      - {x: -72.70732, y: 41.086777, z: 0.0000029829532}
+      - {x: -36.29976, y: 44.106785, z: 0.0000033082986}
+      - {x: -32.25723, y: -4.627716, z: -0.0000029829532}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 3
+      m_width: 36.5326
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 0
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: -52.02077, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: -72.70732, y: 41.086777, z: 0.0000029829532}
+      m_active_anchor_offset_upper_center: {x: -54.50354, y: 42.59678, z: 0.000003145626}
+      m_active_anchor_offset_upper_right: {x: -36.29976, y: 44.106785, z: 0.0000033082986}
+      m_active_anchor_offset_middle_left: {x: -70.68605, y: 16.719526, z: -0.00000016267268}
+      m_active_anchor_offset_middle_center: {x: -52.482273, y: 18.22953, z: 0}
+      m_active_anchor_offset_middle_right: {x: -34.278492, y: 19.739534, z: 0.00000016267268}
+      m_active_anchor_offset_lower_left: {x: -68.66478, y: -7.647724, z: -0.0000033082986}
+      m_active_anchor_offset_lower_center: {x: -50.461006, y: -6.13772, z: -0.000003145626}
+      m_active_anchor_offset_lower_right: {x: -32.257225, y: -4.627716, z: -0.0000029829532}
+    - m_base_vertices: []
+      m_base_extra_vertices: []
+      m_using_curved_data: 0
+      m_curve_base_vertices: []
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 
+      m_visible_character: 0
+      m_stub_instance: 1
+      m_mesh_index: -1
+      m_width: 0
+      m_height: 0
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 1
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_right: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_right: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_right: {x: 0, y: 0, z: 0}
+    - m_base_vertices:
+      - {x: -22.540207, y: -26.474482, z: 0}
+      - {x: -22.540207, y: 23.309687, z: 0}
+      - {x: 25.949173, y: 23.309687, z: 0}
+      - {x: 25.949173, y: -26.474482, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: -24.575953, y: -4.4879456, z: 0.0000016874194}
+      - {x: -24.603407, y: 45.296215, z: -0.0000016860321}
+      - {x: 23.885965, y: 45.322956, z: -0.0000016874194}
+      - {x: 23.91342, y: -4.4612045, z: 0.0000016860321}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 4
+      m_width: 48.48938
+      m_height: 49.78417
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 1
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 1.704483, y: -1.5823975, z: 0}
+      m_active_anchor_offset_upper_left: {x: -24.603407, y: 45.296215, z: -0.000001686032}
+      m_active_anchor_offset_upper_center: {x: -0.35872078, y: 45.309586, z: -0.0000016867257}
+      m_active_anchor_offset_upper_right: {x: 23.885965, y: 45.322956, z: -0.0000016874194}
+      m_active_anchor_offset_middle_left: {x: -24.58968, y: 20.404135, z: 6.9366024e-10}
+      m_active_anchor_offset_middle_center: {x: -0.3449936, y: 20.417505, z: 0}
+      m_active_anchor_offset_middle_right: {x: 23.899693, y: 20.430876, z: -6.9366024e-10}
+      m_active_anchor_offset_lower_left: {x: -24.575953, y: -4.4879456, z: 0.0000016874194}
+      m_active_anchor_offset_lower_center: {x: -0.3312664, y: -4.474575, z: 0.0000016867257}
+      m_active_anchor_offset_lower_right: {x: 23.91342, y: -4.4612045, z: 0.000001686032}
+    - m_base_vertices: []
+      m_base_extra_vertices: []
+      m_using_curved_data: 0
+      m_curve_base_vertices: []
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 
+      m_visible_character: 0
+      m_stub_instance: 1
+      m_mesh_index: -1
+      m_width: 0
+      m_height: 0
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 2
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_upper_right: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_middle_right: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_left: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_center: {x: 0, y: 0, z: 0}
+      m_active_anchor_offset_lower_right: {x: 0, y: 0, z: 0}
+    - m_base_vertices:
+      - {x: 33.777496, y: -26.474482, z: 0}
+      - {x: 33.777496, y: 23.309687, z: 0}
+      - {x: 71.57625, y: 23.309687, z: 0}
+      - {x: 71.57625, y: -26.474482, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: 28.350681, y: -4.8529243, z: 0.0000007352915}
+      - {x: 32.209225, y: 44.78149, z: -0.0000007109546}
+      - {x: 69.89427, y: 41.851883, z: -0.0000007352915}
+      - {x: 66.035736, y: -7.7825317, z: 0.0000007109546}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 5
+      m_width: 37.79875
+      m_height: 49.78417
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 2
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 52.676872, y: -1.5823975, z: 0}
+      m_active_anchor_offset_upper_left: {x: 32.20923, y: 44.78149, z: -0.0000007109546}
+      m_active_anchor_offset_upper_center: {x: 51.05175, y: 43.31669, z: -0.0000007231231}
+      m_active_anchor_offset_upper_right: {x: 69.89427, y: 41.851883, z: -0.00000073529156}
+      m_active_anchor_offset_middle_left: {x: 30.279955, y: 19.964283, z: 0.000000012168442}
+      m_active_anchor_offset_middle_center: {x: 49.12248, y: 18.49948, z: 0}
+      m_active_anchor_offset_middle_right: {x: 67.965004, y: 17.034676, z: -0.000000012168442}
+      m_active_anchor_offset_lower_left: {x: 28.350683, y: -4.8529243, z: 0.00000073529156}
+      m_active_anchor_offset_lower_center: {x: 47.193207, y: -6.317728, z: 0.0000007231231}
+      m_active_anchor_offset_lower_right: {x: 66.035736, y: -7.7825317, z: 0.0000007109546}
+    - m_base_vertices:
+      - {x: 69.96864, y: -26.033337, z: 0}
+      - {x: 69.96864, y: 22.86854, z: 0}
+      - {x: 106.50125, y: 22.86854, z: 0}
+      - {x: 106.50125, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: 62.262554, y: -6.9740515, z: 0.00000039466707}
+      - {x: 68.5657, y: 41.519905, z: -0.0000006198399}
+      - {x: 104.793564, y: 36.81108, z: -0.00000039466707}
+      - {x: 98.490425, y: -11.682876, z: 0.0000006198399}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 6
+      m_width: 36.532608
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 2
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 88.23495, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: 68.5657, y: 41.519905, z: -0.0000006198399}
+      m_active_anchor_offset_upper_center: {x: 86.679634, y: 39.165493, z: -0.0000005072535}
+      m_active_anchor_offset_upper_right: {x: 104.79357, y: 36.81108, z: -0.0000003946671}
+      m_active_anchor_offset_middle_left: {x: 65.41412, y: 17.272926, z: -0.00000011258642}
+      m_active_anchor_offset_middle_center: {x: 83.52806, y: 14.918514, z: 0}
+      m_active_anchor_offset_middle_right: {x: 101.642, y: 12.564102, z: 0.00000011258642}
+      m_active_anchor_offset_lower_left: {x: 62.26255, y: -6.9740524, z: 0.0000003946671}
+      m_active_anchor_offset_lower_center: {x: 80.37649, y: -9.3284645, z: 0.0000005072535}
+      m_active_anchor_offset_lower_right: {x: 98.490425, y: -11.682877, z: 0.0000006198399}
+    - m_base_vertices:
+      - {x: 105.77594, y: -26.033337, z: 0}
+      - {x: 105.77594, y: 22.86854, z: 0}
+      - {x: 142.30853, y: 22.86854, z: 0}
+      - {x: 142.30853, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: 95.7343, y: -11.270915, z: 0.00000050575454}
+      - {x: 104.358604, y: 36.864468, z: -0.00000043049397}
+      - {x: 140.31857, y: 30.4216, z: -0.00000050575454}
+      - {x: 131.69427, y: -17.71378, z: 0.00000043049397}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 7
+      m_width: 36.532593
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 2
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 124.04224, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: 104.3586, y: 36.864468, z: -0.00000043049397}
+      m_active_anchor_offset_upper_center: {x: 122.33859, y: 33.643036, z: -0.00000046812426}
+      m_active_anchor_offset_upper_right: {x: 140.31857, y: 30.4216, z: -0.00000050575454}
+      m_active_anchor_offset_middle_left: {x: 100.04645, y: 12.796777, z: 0.000000037630286}
+      m_active_anchor_offset_middle_center: {x: 118.026436, y: 9.575343, z: 0}
+      m_active_anchor_offset_middle_right: {x: 136.00642, y: 6.3539095, z: -0.000000037630286}
+      m_active_anchor_offset_lower_left: {x: 95.7343, y: -11.270915, z: 0.00000050575454}
+      m_active_anchor_offset_lower_center: {x: 113.71428, y: -14.492349, z: 0.00000046812426}
+      m_active_anchor_offset_lower_right: {x: 131.69427, y: -17.713783, z: 0.00000043049397}
+    - m_base_vertices:
+      - {x: 142.13321, y: -26.033337, z: 0}
+      - {x: 142.13321, y: 22.86854, z: 0}
+      - {x: 185.83875, y: 22.86854, z: 0}
+      - {x: 185.83875, y: -26.033337, z: 0}
+      m_base_extra_vertices: []
+      m_using_curved_data: 1
+      m_curve_base_vertices:
+      - {x: 129.52397, y: -17.205524, z: 0.0000042444026}
+      - {x: 140.43913, y: 30.462631, z: -0.0000039889524}
+      - {x: 183.04204, y: 20.707321, z: -0.0000042444026}
+      - {x: 172.12688, y: -26.960835, z: 0.0000039889524}
+      m_curve_base_extra_vertices: []
+      m_base_colours:
+        top_left: {r: 1, g: 1, b: 1, a: 1}
+        top_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_right: {r: 1, g: 1, b: 1, a: 1}
+        bottom_left: {r: 1, g: 1, b: 1, a: 1}
+      m_base_extra_colours: []
+      m_base_indexes: 01000000020000000300000000000000
+      m_visible_character: 1
+      m_stub_instance: 0
+      m_mesh_index: 8
+      m_width: 43.705536
+      m_height: 48.90188
+      m_progression_variables:
+        m_letter_value: -1
+        m_letter_value_inc_white_space: 0
+        m_word_value: 2
+        m_line_value: 0
+      m_current_animated_vertices: []
+      m_current_animated_colours: []
+      m_anchor_offset_middle_center: {x: 163.98598, y: -1.5823984, z: 0}
+      m_active_anchor_offset_upper_left: {x: 140.43913, y: 30.462631, z: -0.000003988953}
+      m_active_anchor_offset_upper_center: {x: 161.74059, y: 25.584976, z: -0.0000041166777}
+      m_active_anchor_offset_upper_right: {x: 183.04204, y: 20.707321, z: -0.0000042444026}
+      m_active_anchor_offset_middle_left: {x: 134.98155, y: 6.6285534, z: 0.00000012772512}
+      m_active_anchor_offset_middle_center: {x: 156.283, y: 1.7508984, z: 0}
+      m_active_anchor_offset_middle_right: {x: 177.58446, y: -3.1267567, z: -0.00000012772512}
+      m_active_anchor_offset_lower_left: {x: 129.52397, y: -17.205524, z: 0.0000042444026}
+      m_active_anchor_offset_lower_center: {x: 150.82542, y: -22.08318, z: 0.0000041166777}
+      m_active_anchor_offset_lower_right: {x: 172.12688, y: -26.960835, z: 0.000003988953}
+    m_audio_sources: []
+    m_particle_systems: []
+    m_particle_effect_managers: []
+    m_gameObect: {fileID: 7176942412080062465}
+    m_transform: {fileID: 7984041496119319729}
+    m_monobehaviour: {fileID: 4042040082371768099}
+    m_num_letters: 9
+    m_num_extra_verts_per_letter: 0
+    m_textWidths:
+    - 367.5581
+    m_textHeights:
+    - 49.78417
+    m_current_mesh_verts:
+    - {x: -172.14006, y: -26.95757, z: -0.000003929277}
+    - {x: -183.04195, y: 20.713623, z: 0.000002574112}
+    - {x: -139.95045, y: 30.56818, z: 0.000003929277}
+    - {x: -129.04857, y: -17.103012, z: -0.000002574112}
+    - {x: -128.48225, y: -17.23912, z: 0.000001693486}
+    - {x: -137.50705, y: 30.822786, z: -0.000002131036}
+    - {x: -120.2285, y: 34.067253, z: -0.0000016934863}
+    - {x: -111.203705, y: -13.994652, z: 0.0000021310354}
+    - {x: -111.021706, y: -13.624241, z: 0.00000267833}
+    - {x: -117.87935, y: 34.79442, z: -0.0000025769302}
+    - {x: -71.93392, y: 41.301773, z: -0.00000267833}
+    - {x: -65.07628, y: -7.116884, z: 0.0000025769302}
+    - {x: -68.66479, y: -7.647724, z: -0.0000033082986}
+    - {x: -72.70732, y: 41.086777, z: 0.0000029829532}
+    - {x: -36.29976, y: 44.106785, z: 0.0000033082986}
+    - {x: -32.25723, y: -4.627716, z: -0.0000029829532}
+    - {x: -24.575953, y: -4.4879456, z: 0.0000016874194}
+    - {x: -24.603407, y: 45.296215, z: -0.0000016860321}
+    - {x: 23.885965, y: 45.322956, z: -0.0000016874194}
+    - {x: 23.91342, y: -4.4612045, z: 0.0000016860321}
+    - {x: 28.350681, y: -4.8529243, z: 0.0000007352915}
+    - {x: 32.209225, y: 44.78149, z: -0.0000007109546}
+    - {x: 69.89427, y: 41.851883, z: -0.0000007352915}
+    - {x: 66.035736, y: -7.7825317, z: 0.0000007109546}
+    - {x: 62.262554, y: -6.9740515, z: 0.00000039466707}
+    - {x: 68.5657, y: 41.519905, z: -0.0000006198399}
+    - {x: 104.793564, y: 36.81108, z: -0.00000039466707}
+    - {x: 98.490425, y: -11.682876, z: 0.0000006198399}
+    - {x: 95.7343, y: -11.270915, z: 0.00000050575454}
+    - {x: 104.358604, y: 36.864468, z: -0.00000043049397}
+    - {x: 140.31857, y: 30.4216, z: -0.00000050575454}
+    - {x: 131.69427, y: -17.71378, z: 0.00000043049397}
+    - {x: 129.52397, y: -17.205524, z: 0.0000042444026}
+    - {x: 140.43913, y: 30.462631, z: -0.0000039889524}
+    - {x: 183.04204, y: 20.707321, z: -0.0000042444026}
+    - {x: 172.12688, y: -26.960835, z: 0.0000039889524}
+    m_current_mesh_colours:
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 1, g: 1, b: 1, a: 1}
+    m_current_text: Hide & Seek
+    m_num_words: 3
+    m_num_lines: 1
+    m_preset_intro:
+      m_preset_effect_settings: []
+      m_active: 0
+      m_start_action: 0
+      m_num_actions: 0
+      m_start_loop: 0
+      m_num_loops: 0
+      m_exit_pause: 0
+      m_exit_pause_duration: 1
+      m_repeat: 0
+      m_repeat_count: 0
+    m_preset_main:
+      m_preset_effect_settings: []
+      m_active: 0
+      m_start_action: 0
+      m_num_actions: 0
+      m_start_loop: 0
+      m_num_loops: 0
+      m_exit_pause: 0
+      m_exit_pause_duration: 1
+      m_repeat: 0
+      m_repeat_count: 0
+    m_preset_outro:
+      m_preset_effect_settings: []
+      m_active: 0
+      m_start_action: 0
+      m_num_actions: 0
+      m_start_loop: 0
+      m_num_loops: 0
+      m_exit_pause: 0
+      m_exit_pause_duration: 1
+      m_repeat: 0
+      m_repeat_count: 0
+    m_repeat_all_sections: 0
+    m_repeat_all_sections_count: 0
+    m_preset_effect_settings: []
+    m_using_quick_setup: 0
+    m_selected_intro_animation_idx: 0
+    m_selected_main_animation_idx: 0
+    m_selected_outro_animation_idx: 0
+    m_intro_animation_foldout: 0
+    m_main_animation_foldout: 0
+    m_outro_animation_foldout: 0
+    m_effect_name: 
+    m_import_as_section: 0
+  m_gameobject_reference: {fileID: 7176942412080062465}
+  m_renderToCurve: 1
+  m_bezierCurve:
+    m_pointData:
+      m_anchor_point_1:
+        m_anchor_point: {x: -9, y: 0, z: 0}
+        m_handle_point: {x: -2.5, y: 2, z: 0}
+      m_anchor_point_2:
+        m_anchor_point: {x: 9, y: 0, z: 0}
+        m_handle_point: {x: 2.5, y: 2, z: 0}
+      m_anchor_point_3:
+        m_anchor_point: {x: 0, y: 0, z: 0}
+        m_handle_point: {x: 0, y: 0, z: 0}
+      m_anchor_point_4:
+        m_anchor_point: {x: 0, y: 0, z: 0}
+        m_handle_point: {x: 0, y: 0, z: 0}
+      m_anchor_point_5:
+        m_anchor_point: {x: 0, y: 0, z: 0}
+        m_handle_point: {x: 0, y: 0, z: 0}
+      m_numActiveCurvePoints: 2
+    m_baselineOffset: -17
+    m_editor_visible: 1
+  m_currentVerts:
+  - {x: -172.14006, y: -26.95757, z: -0.000003929277}
+  - {x: -183.04195, y: 20.713623, z: 0.000002574112}
+  - {x: -139.95045, y: 30.56818, z: 0.000003929277}
+  - {x: -129.04857, y: -17.103012, z: -0.000002574112}
+  - {x: -128.48225, y: -17.23912, z: 0.000001693486}
+  - {x: -137.50705, y: 30.822786, z: -0.000002131036}
+  - {x: -120.2285, y: 34.067253, z: -0.0000016934863}
+  - {x: -111.203705, y: -13.994652, z: 0.0000021310354}
+  - {x: -111.021706, y: -13.624241, z: 0.00000267833}
+  - {x: -117.87935, y: 34.79442, z: -0.0000025769302}
+  - {x: -71.93392, y: 41.301773, z: -0.00000267833}
+  - {x: -65.07628, y: -7.116884, z: 0.0000025769302}
+  - {x: -68.66479, y: -7.647724, z: -0.0000033082986}
+  - {x: -72.70732, y: 41.086777, z: 0.0000029829532}
+  - {x: -36.29976, y: 44.106785, z: 0.0000033082986}
+  - {x: -32.25723, y: -4.627716, z: -0.0000029829532}
+  - {x: -24.575953, y: -4.4879456, z: 0.0000016874194}
+  - {x: -24.603407, y: 45.296215, z: -0.0000016860321}
+  - {x: 23.885965, y: 45.322956, z: -0.0000016874194}
+  - {x: 23.91342, y: -4.4612045, z: 0.0000016860321}
+  - {x: 28.350681, y: -4.8529243, z: 0.0000007352915}
+  - {x: 32.209225, y: 44.78149, z: -0.0000007109546}
+  - {x: 69.89427, y: 41.851883, z: -0.0000007352915}
+  - {x: 66.035736, y: -7.7825317, z: 0.0000007109546}
+  - {x: 62.262554, y: -6.9740515, z: 0.00000039466707}
+  - {x: 68.5657, y: 41.519905, z: -0.0000006198399}
+  - {x: 104.793564, y: 36.81108, z: -0.00000039466707}
+  - {x: 98.490425, y: -11.682876, z: 0.0000006198399}
+  - {x: 95.7343, y: -11.270915, z: 0.00000050575454}
+  - {x: 104.358604, y: 36.864468, z: -0.00000043049397}
+  - {x: 140.31857, y: 30.4216, z: -0.00000050575454}
+  - {x: 131.69427, y: -17.71378, z: 0.00000043049397}
+  - {x: 129.52397, y: -17.205524, z: 0.0000042444026}
+  - {x: 140.43913, y: 30.462631, z: -0.0000039889524}
+  - {x: 183.04204, y: 20.707321, z: -0.0000042444026}
+  - {x: 172.12688, y: -26.960835, z: 0.0000039889524}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  m_currentColours:
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+  - serializedVersion: 2
+    rgba: 4294967295
+--- !u!1 &9042464186288210525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8988652953406474468}
+  - component: {fileID: 2851863366820185301}
+  - component: {fileID: 5344494620015335564}
+  - component: {fileID: 5927557374669712120}
+  m_Layer: 0
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8988652953406474468
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9042464186288210525}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1753196337079380858}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 690, y: 256}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2851863366820185301
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9042464186288210525}
+  m_CullTransparentMesh: 0
+--- !u!114 &5344494620015335564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9042464186288210525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 3ee74f05523600e488f29b125868b4e5, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5927557374669712120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9042464186288210525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e68f7d540fbfa754e91fff56d9bd2af1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blendMode: 0
+  intensity: 1
+  gradientType: 0
+  linearColor1: {r: 0.55979496, g: 0.8679245, b: 0.1801353, a: 1}
+  linearColor2: {r: 0.26067996, g: 0.9528302, b: 0.8506459, a: 1}
+  cornerColorUpperLeft: {r: 1, g: 0, b: 0, a: 1}
+  cornerColorUpperRight: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  cornerColorLowerRight: {r: 0, g: 1, b: 0, a: 1}
+  cornerColorLowerLeft: {r: 0, g: 0, b: 1, a: 1}
+  linearGradient:
+    serializedVersion: 2
+    key0: {r: 0.5137255, g: 0.227451, b: 0.7058824, a: 1}
+    key1: {r: 0.9921569, g: 0.1137255, b: 0.1137255, a: 1}
+    key2: {r: 0.9882353, g: 0.6901961, b: 0.2705882, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 32768
+    ctime2: 65535
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  angle: 0
+--- !u!1 &9092306438705207782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8151584930380726638}
+  - component: {fileID: 2755931347633679154}
+  - component: {fileID: 8108648004566798758}
+  m_Layer: 0
+  m_Name: Image (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8151584930380726638
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9092306438705207782}
+  m_LocalRotation: {x: -0, y: 0.00000008742276, z: -0, w: -1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.39918545, y: 0.39918545, z: 0.39918545}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 12809952216053149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 242.67325}
+  m_SizeDelta: {x: 920, y: -181.15076}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2755931347633679154
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9092306438705207782}
+  m_CullTransparentMesh: 0
+--- !u!114 &8108648004566798758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9092306438705207782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.19215687}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d23b02fa930297c45a0ec73f517ee5df, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1

@@ -64,7 +64,7 @@ MonoBehaviour:
         initialAnimation: 1
         overrideSound: 0
         possessed: 0
-        dirtyFace: 0
+        dirtyFace: 1
         clothed: 0
     - rid: 1003
       type: {class: EnableDropPointsAction, ns: , asm: Assembly-CSharp}

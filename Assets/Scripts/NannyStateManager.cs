@@ -936,7 +936,7 @@ public class NannyStateManager : MonoBehaviour
                 _pullOutSpot.EjectPlayer();
                 _playerController.ForceLookAt(LookAtPoint);
                 if (!_harmless)
-                    _playerHealth.TakeDamage(attackDamage, LookAtPoint);
+                    _playerHealth.TakeDamage(attackDamage, LookAtPoint, PlayerHealth.CausePulledFromHiding);
             }
 
             _pullOutSpot = null;
@@ -1081,7 +1081,11 @@ public class NannyStateManager : MonoBehaviour
 
     bool PlayerHoldsTalisman()
     {
-        PickableItem held = _pickDrop.heldPickable;
+        // Cached once in ResolvePlayer; look again if that missed, rather than throw every frame
+        // of a chase and leave her stuck beside the player.
+        if (_pickDrop == null)
+            _pickDrop = FindFirstObjectByType<PickDropController>();
+        PickableItem held = _pickDrop != null ? _pickDrop.heldPickable : null;
         return held != null && held.itemType == ItemType.Talisman;
     }
 
@@ -1317,14 +1321,20 @@ public class NannyStateManager : MonoBehaviour
     #region Public API
 
     /// <summary>Applies a level's tuning. She stays where she is until Activate.</summary>
+    /// <summary>
+    /// Multiplies her patrol and chase speeds from the level's setup and any retunes, e.g. below 1
+    /// when the player keeps failing a night. Set it before the level runner configures her.
+    /// </summary>
+    public float SpeedScale { get; set; } = 1f;
+
     public void Configure(NannyModule setup, Transform[] route)
     {
         _configured = true;
         patrolPoints = route;
 
         _mode = setup.mode;
-        patrolSpeed = setup.patrolSpeed;
-        chaseSpeed = setup.chaseSpeed;
+        patrolSpeed = setup.patrolSpeed * SpeedScale;
+        chaseSpeed = setup.chaseSpeed * SpeedScale;
         viewDistance = setup.viewDistance;
         viewAngle = setup.viewAngle;
         hearingRadius = setup.hearingRadius;
@@ -1502,8 +1512,8 @@ public class NannyStateManager : MonoBehaviour
 
         if (retune.changeSpeeds)
         {
-            patrolSpeed = retune.patrolSpeed;
-            chaseSpeed = retune.chaseSpeed;
+            patrolSpeed = retune.patrolSpeed * SpeedScale;
+            chaseSpeed = retune.chaseSpeed * SpeedScale;
         }
 
         if (retune.changeSenses)

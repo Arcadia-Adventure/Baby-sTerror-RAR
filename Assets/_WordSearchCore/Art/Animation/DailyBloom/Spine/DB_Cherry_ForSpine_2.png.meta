@@ -1,0 +1,1963 @@
+fileFormatVersion: 2
+guid: e926fa4c75f4d47278d10f34c9d47c9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8529041423099012247
+    second: DB_Cherry_ForSpine_2_0
+  - first:
+      213: 5617888768290123033
+    second: DB_Cherry_ForSpine_2_1
+  - first:
+      213: 4367688909879357364
+    second: DB_Cherry_ForSpine_2_2
+  - first:
+      213: -1101423691369167752
+    second: DB_Cherry_ForSpine_2_3
+  - first:
+      213: -6760290057789820013
+    second: DB_Cherry_ForSpine_2_4
+  - first:
+      213: 1840973282523686933
+    second: DB_Cherry_ForSpine_2_5
+  - first:
+      213: 1658597838348587748
+    second: DB_Cherry_ForSpine_2_6
+  - first:
+      213: 7901625445459041260
+    second: DB_Cherry_ForSpine_2_7
+  - first:
+      213: 4733323730589041620
+    second: DB_Cherry_ForSpine_2_8
+  - first:
+      213: -6234533644806198025
+    second: DB_Cherry_ForSpine_2_9
+  - first:
+      213: 882367193296534174
+    second: DB_Cherry_ForSpine_2_10
+  - first:
+      213: -4346675089073865997
+    second: DB_Cherry_ForSpine_2_11
+  - first:
+      213: 9084432524377074788
+    second: DB_Cherry_ForSpine_2_12
+  - first:
+      213: -5278984815204574729
+    second: DB_Cherry_ForSpine_2_13
+  - first:
+      213: 1743910982972558718
+    second: DB_Cherry_ForSpine_2_14
+  - first:
+      213: 4509601672180520494
+    second: DB_Cherry_ForSpine_2_15
+  - first:
+      213: 1097765863490755615
+    second: DB_Cherry_ForSpine_2_16
+  - first:
+      213: -5197156525374050904
+    second: DB_Cherry_ForSpine_2_17
+  - first:
+      213: -4678697929582016206
+    second: DB_Cherry_ForSpine_2_18
+  - first:
+      213: 2175170219188225729
+    second: DB_Cherry_ForSpine_2_19
+  - first:
+      213: 1868460730221722341
+    second: DB_Cherry_ForSpine_2_20
+  - first:
+      213: 7771503371208599700
+    second: DB_Cherry_ForSpine_2_21
+  - first:
+      213: 7715454607227813531
+    second: DB_Cherry_ForSpine_2_22
+  - first:
+      213: 8860301568801943820
+    second: DB_Cherry_ForSpine_2_23
+  - first:
+      213: 5426462208580051828
+    second: DB_Cherry_ForSpine_2_24
+  - first:
+      213: 7727619805037142317
+    second: DB_Cherry_ForSpine_2_25
+  - first:
+      213: -4688068501436164312
+    second: DB_Cherry_ForSpine_2_26
+  - first:
+      213: 7241070714573451851
+    second: DB_Cherry_ForSpine_2_27
+  - first:
+      213: -3763442253066812153
+    second: DB_Cherry_ForSpine_2_28
+  - first:
+      213: -3489916511957938223
+    second: DB_Cherry_ForSpine_2_29
+  - first:
+      213: -5784513029747094776
+    second: DB_Cherry_ForSpine_2_30
+  - first:
+      213: 4106707652006187462
+    second: DB_Cherry_ForSpine_2_31
+  - first:
+      213: -123797975687870228
+    second: DB_Cherry_ForSpine_2_32
+  - first:
+      213: 3210519293756187411
+    second: DB_Cherry_ForSpine_2_33
+  - first:
+      213: -6627529306348858050
+    second: DB_Cherry_ForSpine_2_34
+  - first:
+      213: 7415636855468685542
+    second: DB_Cherry_ForSpine_2_35
+  - first:
+      213: 3507353629538991960
+    second: DB_Cherry_ForSpine_2_36
+  - first:
+      213: -6785377935252977054
+    second: DB_Cherry_ForSpine_2_37
+  - first:
+      213: -1506829400121773554
+    second: DB_Cherry_ForSpine_2_38
+  - first:
+      213: -3834338581526124678
+    second: DB_Cherry_ForSpine_2_39
+  - first:
+      213: 8914699191585848876
+    second: DB_Cherry_ForSpine_2_40
+  - first:
+      213: 2987453889249157022
+    second: DB_Cherry_ForSpine_2_41
+  - first:
+      213: 3228421817893359492
+    second: DB_Cherry_ForSpine_2_42
+  - first:
+      213: 1194777848026736037
+    second: DB_Cherry_ForSpine_2_43
+  - first:
+      213: -5388050852642457657
+    second: DB_Cherry_ForSpine_2_44
+  - first:
+      213: 8463757749811457397
+    second: DB_Cherry_ForSpine_2_45
+  - first:
+      213: 1123550573207571001
+    second: DB_Cherry_ForSpine_2_46
+  - first:
+      213: -6275288496838068474
+    second: DB_Cherry_ForSpine_2_47
+  - first:
+      213: 5444094361667560407
+    second: DB_Cherry_ForSpine_2_48
+  - first:
+      213: -2064079929473264289
+    second: DB_Cherry_ForSpine_2_49
+  - first:
+      213: 2876330755287779723
+    second: DB_Cherry_ForSpine_2_50
+  - first:
+      213: -1778469537005554939
+    second: DB_Cherry_ForSpine_2_51
+  - first:
+      213: -5788409238394696730
+    second: DB_Cherry_ForSpine_2_52
+  - first:
+      213: 3494794902578483316
+    second: DB_Cherry_ForSpine_2_53
+  - first:
+      213: -3169787809705197846
+    second: DB_Cherry_ForSpine_2_54
+  - first:
+      213: 3487423254790926299
+    second: DB_Cherry_ForSpine_2_55
+  - first:
+      213: -4371612887681709639
+    second: DB_Cherry_ForSpine_2_56
+  - first:
+      213: -8479196774802419010
+    second: DB_Cherry_ForSpine_2_57
+  - first:
+      213: -3564240997300647423
+    second: DB_Cherry_ForSpine_2_58
+  - first:
+      213: 2900015112073584082
+    second: DB_Cherry_ForSpine_2_59
+  - first:
+      213: 4261460712717934255
+    second: DB_Cherry_ForSpine_2_60
+  - first:
+      213: 7387756756855847053
+    second: DB_Cherry_ForSpine_2_61
+  - first:
+      213: -935346906483194365
+    second: DB_Cherry_ForSpine_2_62
+  - first:
+      213: 6886594818484658606
+    second: DB_Cherry_ForSpine_2_63
+  - first:
+      213: 7994062809130363802
+    second: DB_Cherry_ForSpine_2_64
+  - first:
+      213: 194448276511105425
+    second: DB_Cherry_ForSpine_2_65
+  - first:
+      213: 8917882833265235431
+    second: DB_Cherry_ForSpine_2_66
+  - first:
+      213: -4911196897833246505
+    second: DB_Cherry_ForSpine_2_67
+  - first:
+      213: 5628282430980203351
+    second: DB_Cherry_ForSpine_2_68
+  - first:
+      213: -426913709485750604
+    second: DB_Cherry_ForSpine_2_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 65
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2014
+        width: 46
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b5795b302c2a980800000000000000
+      internalID: -8529041423099012247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 2014
+        width: 45
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91de695e110c6fd40800000000000000
+      internalID: 5617888768290123033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 2014
+        width: 35
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bfa5ca2ce52d9c30800000000000000
+      internalID: 4367688909879357364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 1990
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874cdb00df4f6b0f0800000000000000
+      internalID: -1101423691369167752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_4
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 1969
+        width: 94
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39335de8200ae22a0800000000000000
+      internalID: -6760290057789820013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1969
+        width: 91
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5182fc152737c8910800000000000000
+      internalID: 1840973282523686933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_6
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 2008
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e29ff342f5840710800000000000000
+      internalID: 1658597838348587748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_7
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 2008
+        width: 43
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb16c06a7638ad60800000000000000
+      internalID: 7901625445459041260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_8
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 2008
+        width: 43
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3cfa0dad420b140800000000000000
+      internalID: 4733323730589041620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_9
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 2008
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcea199eac7a79a0800000000000000
+      internalID: -6234533644806198025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_10
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 2008
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9af5ed894cce3c00800000000000000
+      internalID: 882367193296534174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_11
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 2008
+        width: 24
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa76b149028da3c0800000000000000
+      internalID: -4346675089073865997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_12
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 2010
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c2081ef33621e70800000000000000
+      internalID: 9084432524377074788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_13
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 2008
+        width: 47
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9dc03a7474db6b0800000000000000
+      internalID: -5278984815204574729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_14
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 2008
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d4bf3accd933810800000000000000
+      internalID: 1743910982972558718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_15
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1848
+        width: 281
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26d3d4f3d2559e30800000000000000
+      internalID: 4509601672180520494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_16
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 1867
+        width: 259
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c9ae39c3c0c3f00800000000000000
+      internalID: 1097765863490755615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_17
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 1949
+        width: 151
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ade9f60dadffd7b0800000000000000
+      internalID: -5197156525374050904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_18
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 1949
+        width: 124
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23988e7950de11fb0800000000000000
+      internalID: -4678697929582016206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_19
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 1949
+        width: 131
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c609b03ac1cf2e10800000000000000
+      internalID: 2175170219188225729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_20
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 2002
+        width: 51
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eaf1a5722b1ee910800000000000000
+      internalID: 1868460730221722341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_21
+      rect:
+        serializedVersion: 2
+        x: 1798
+        y: 1949
+        width: 132
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498a3a3142de9db60800000000000000
+      internalID: 7771503371208599700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_22
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 1949
+        width: 114
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ef678461dc21b60800000000000000
+      internalID: 7715454607227813531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1985
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01b64b355d16fa70800000000000000
+      internalID: 8860301568801943820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 1969
+        width: 60
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473ee79c0aaae4b40800000000000000
+      internalID: 5426462208580051828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_25
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1969
+        width: 82
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21238e15450e3b60800000000000000
+      internalID: 7727619805037142317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_26
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1719
+        width: 375
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82713315982a0feb0800000000000000
+      internalID: -4688068501436164312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1679
+        width: 423
+        height: 288
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4272a733737d7460800000000000000
+      internalID: 7241070714573451851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_28
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 1867
+        width: 35
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705c14dd53195cbc0800000000000000
+      internalID: -3763442253066812153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_29
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 1476
+        width: 607
+        height: 471
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df0af83c63519fc0800000000000000
+      internalID: -3489916511957938223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_30
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1910
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b4e4f0c0849bfa0800000000000000
+      internalID: -5784513029747094776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_31
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 1585
+        width: 366
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1153ae9d4fdf830800000000000000
+      internalID: 4106707652006187462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_32
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 1744
+        width: 198
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce84633a56e284ef0800000000000000
+      internalID: -123797975687870228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_33
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1820
+        width: 51
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31320e0a94e0e8c20800000000000000
+      internalID: 3210519293756187411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_34
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1775
+        width: 52
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35d594c5394604a0800000000000000
+      internalID: -6627529306348858050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_35
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 1585
+        width: 195
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e871892e62a9e660800000000000000
+      internalID: 7415636855468685542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_36
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1728
+        width: 52
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f39561b8f9ca030800000000000000
+      internalID: 3507353629538991960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_37
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 862
+        width: 811
+        height: 826
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a0976e7be75d1a0800000000000000
+      internalID: -6785377935252977054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_38
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1679
+        width: 52
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0270a4e4aaa61be0800000000000000
+      internalID: -1506829400121773554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_39
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1630
+        width: 52
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a776f831061b9cac0800000000000000
+      internalID: -3834338581526124678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_40
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 862
+        width: 568
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ebfe1ceaf57bb70800000000000000
+      internalID: 8914699191585848876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_41
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1573
+        width: 52
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f1e8beb71957920800000000000000
+      internalID: 2987453889249157022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_42
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1525
+        width: 50
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f87a8d988adcc20800000000000000
+      internalID: 3228421817893359492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_43
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 1490
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5a3216f14b49010800000000000000
+      internalID: 1194777848026736037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_44
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 1485
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c77180fb4cc935b0800000000000000
+      internalID: -5388050852642457657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_45
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 758
+        width: 406
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57da87e94de457570800000000000000
+      internalID: 8463757749811457397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_46
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 1451
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a49332b47a79f00800000000000000
+      internalID: 1123550573207571001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_47
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 1403
+        width: 96
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6073fda2c52b9e8a0800000000000000
+      internalID: -6275288496838068474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_48
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 1466
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3e6e65afe4d8b40800000000000000
+      internalID: 5444094361667560407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_49
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 1403
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f559bb77d3aea53e0800000000000000
+      internalID: -2064079929473264289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_50
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 1434
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89857d1597cae720800000000000000
+      internalID: 2876330755287779723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_51
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 1403
+        width: 54
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5033eeaf06b9157e0800000000000000
+      internalID: -1778469537005554939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_52
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 1158
+        width: 251
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb05ea47707bafa0800000000000000
+      internalID: -5788409238394696730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_53
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 694
+        width: 141
+        height: 462
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470590b9271008030800000000000000
+      internalID: 3494794902578483316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_54
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 1102
+        width: 64
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee782508c6a204d0800000000000000
+      internalID: -3169787809705197846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_55
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 962
+        width: 104
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfef3b19f0d56030800000000000000
+      internalID: 3487423254790926299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_56
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1101
+        width: 30
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9463e8d39e453c0800000000000000
+      internalID: -4371612887681709639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_57
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 864
+        height: 858
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb293414577d35a80800000000000000
+      internalID: -8479196774802419010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_58
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 758
+        width: 120
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ac20672b5498ec0800000000000000
+      internalID: -3564240997300647423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_59
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 813
+        width: 105
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd1966216cee3820800000000000000
+      internalID: 2900015112073584082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_60
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 758
+        width: 107
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faed5d5a0ffb32b30800000000000000
+      internalID: 4261460712717934255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_61
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 758
+        width: 142
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88726bd0a5968660800000000000000
+      internalID: 7387756756855847053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_62
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 758
+        width: 79
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3060f49b1faf403f0800000000000000
+      internalID: -935346906483194365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_63
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 793
+        width: 105
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1e2db2089129f50800000000000000
+      internalID: 6886594818484658606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_64
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 2
+        width: 787
+        height: 754
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b606245cd90fe60800000000000000
+      internalID: 7994062809130363802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_65
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 694
+        width: 95
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191a1a06da1d2b200800000000000000
+      internalID: 194448276511105425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_66
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 694
+        width: 37
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e51459103fa2cb70800000000000000
+      internalID: 8917882833265235431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_67
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 694
+        width: 110
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d026aa217ce7dbb0800000000000000
+      internalID: -4911196897833246505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_68
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 2
+        width: 386
+        height: 690
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753a5221d0dab1e40800000000000000
+      internalID: 5628282430980203351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DB_Cherry_ForSpine_2_69
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 2
+        width: 53
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b68b5c3e3c431af0800000000000000
+      internalID: -426913709485750604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DB_Cherry_ForSpine_2_0: -8529041423099012247
+      DB_Cherry_ForSpine_2_1: 5617888768290123033
+      DB_Cherry_ForSpine_2_10: 882367193296534174
+      DB_Cherry_ForSpine_2_11: -4346675089073865997
+      DB_Cherry_ForSpine_2_12: 9084432524377074788
+      DB_Cherry_ForSpine_2_13: -5278984815204574729
+      DB_Cherry_ForSpine_2_14: 1743910982972558718
+      DB_Cherry_ForSpine_2_15: 4509601672180520494
+      DB_Cherry_ForSpine_2_16: 1097765863490755615
+      DB_Cherry_ForSpine_2_17: -5197156525374050904
+      DB_Cherry_ForSpine_2_18: -4678697929582016206
+      DB_Cherry_ForSpine_2_19: 2175170219188225729
+      DB_Cherry_ForSpine_2_2: 4367688909879357364
+      DB_Cherry_ForSpine_2_20: 1868460730221722341
+      DB_Cherry_ForSpine_2_21: 7771503371208599700
+      DB_Cherry_ForSpine_2_22: 7715454607227813531
+      DB_Cherry_ForSpine_2_23: 8860301568801943820
+      DB_Cherry_ForSpine_2_24: 5426462208580051828
+      DB_Cherry_ForSpine_2_25: 7727619805037142317
+      DB_Cherry_ForSpine_2_26: -4688068501436164312
+      DB_Cherry_ForSpine_2_27: 7241070714573451851
+      DB_Cherry_ForSpine_2_28: -3763442253066812153
+      DB_Cherry_ForSpine_2_29: -3489916511957938223
+      DB_Cherry_ForSpine_2_3: -1101423691369167752
+      DB_Cherry_ForSpine_2_30: -5784513029747094776
+      DB_Cherry_ForSpine_2_31: 4106707652006187462
+      DB_Cherry_ForSpine_2_32: -123797975687870228
+      DB_Cherry_ForSpine_2_33: 3210519293756187411
+      DB_Cherry_ForSpine_2_34: -6627529306348858050
+      DB_Cherry_ForSpine_2_35: 7415636855468685542
+      DB_Cherry_ForSpine_2_36: 3507353629538991960
+      DB_Cherry_ForSpine_2_37: -6785377935252977054
+      DB_Cherry_ForSpine_2_38: -1506829400121773554
+      DB_Cherry_ForSpine_2_39: -3834338581526124678
+      DB_Cherry_ForSpine_2_4: -6760290057789820013
+      DB_Cherry_ForSpine_2_40: 8914699191585848876
+      DB_Cherry_ForSpine_2_41: 2987453889249157022
+      DB_Cherry_ForSpine_2_42: 3228421817893359492
+      DB_Cherry_ForSpine_2_43: 1194777848026736037
+      DB_Cherry_ForSpine_2_44: -5388050852642457657
+      DB_Cherry_ForSpine_2_45: 8463757749811457397
+      DB_Cherry_ForSpine_2_46: 1123550573207571001
+      DB_Cherry_ForSpine_2_47: -6275288496838068474
+      DB_Cherry_ForSpine_2_48: 5444094361667560407
+      DB_Cherry_ForSpine_2_49: -2064079929473264289
+      DB_Cherry_ForSpine_2_5: 1840973282523686933
+      DB_Cherry_ForSpine_2_50: 2876330755287779723
+      DB_Cherry_ForSpine_2_51: -1778469537005554939
+      DB_Cherry_ForSpine_2_52: -5788409238394696730
+      DB_Cherry_ForSpine_2_53: 3494794902578483316
+      DB_Cherry_ForSpine_2_54: -3169787809705197846
+      DB_Cherry_ForSpine_2_55: 3487423254790926299
+      DB_Cherry_ForSpine_2_56: -4371612887681709639
+      DB_Cherry_ForSpine_2_57: -8479196774802419010
+      DB_Cherry_ForSpine_2_58: -3564240997300647423
+      DB_Cherry_ForSpine_2_59: 2900015112073584082
+      DB_Cherry_ForSpine_2_6: 1658597838348587748
+      DB_Cherry_ForSpine_2_60: 4261460712717934255
+      DB_Cherry_ForSpine_2_61: 7387756756855847053
+      DB_Cherry_ForSpine_2_62: -935346906483194365
+      DB_Cherry_ForSpine_2_63: 6886594818484658606
+      DB_Cherry_ForSpine_2_64: 7994062809130363802
+      DB_Cherry_ForSpine_2_65: 194448276511105425
+      DB_Cherry_ForSpine_2_66: 8917882833265235431
+      DB_Cherry_ForSpine_2_67: -4911196897833246505
+      DB_Cherry_ForSpine_2_68: 5628282430980203351
+      DB_Cherry_ForSpine_2_69: -426913709485750604
+      DB_Cherry_ForSpine_2_7: 7901625445459041260
+      DB_Cherry_ForSpine_2_8: 4733323730589041620
+      DB_Cherry_ForSpine_2_9: -6234533644806198025
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

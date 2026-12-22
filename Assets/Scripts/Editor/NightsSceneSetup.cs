@@ -452,15 +452,13 @@ public static class NightsSceneSetup
         var ui = Object.FindFirstObjectByType<UIManager>(FindObjectsInactive.Include);
         Transform template = ui.useDevice.transform.parent;
 
-        ui.interact = EnsureTouchButton(template, "InteractCF2", KeyCode.E, new Vector2(-376f, 370f), "CF-Button-Use");
+        ui.interact = EnsureTouchButton(template, "InteractCF2", KeyCode.E, new Vector2(-376f, 370f), "CF-Default-Button"); // blank, under its text label
         ui.crouch = EnsureTouchButton(template, "CrouchCF2", KeyCode.C, new Vector2(-613f, 184f), "CF-Button-Crouch");
         // Grid right of the joystick: columns at x -139/-376/-613, rows at y 184/370/556. The top of the
         // rightmost column is left free for the Pause and Hint buttons.
         ui.flashlight = EnsureTouchButton(template, "FlashlightCF2", KeyCode.L, new Vector2(-376f, 556f), "CF-Button-Flashlight");
         ui.sprint = EnsureTouchButton(template, "SprintCF2", KeyCode.LeftShift, new Vector2(-613f, 370f), "CF-Button-Sprint");
 
-        ui.interactSprite = Sprite("CF-Button-Use");
-        ui.exitHideSprite = Sprite("CF-Button-Action");
         ui.crouchSprite = Sprite("CF-Button-Crouch");
         ui.standSprite = Sprite("CF-Button-Up");
         ui.flashlightOnSprite = Sprite("CF-Button-Flashlight");
@@ -573,6 +571,7 @@ public static class NightsSceneSetup
 
         ui.nextNightGroup = group;
         ui.nextNightThumbnail = thumb;
+        ui.nextNightThumbnailFitter = fitter;
         ui.nextNightTitle = title;
         ui.nextNightTeaser = teaser;
         EditorUtility.SetDirty(ui);

@@ -7,8 +7,8 @@ using UnityEngine;
 /// </summary>
 public abstract class WorldInteractable : Interactable
 {
-    [Tooltip("Optional icon for the Interact touch button while aiming at this.")]
-    public Sprite buttonSprite;
+    /// <summary>Text on the Interact touch button while aiming at this.</summary>
+    public virtual string ButtonLabel => "Use";
 
     /// <summary>Whether the player can use this right now, and the prompt to show either way.</summary>
     public abstract bool CanInteract(PickableItem held, out string prompt);
