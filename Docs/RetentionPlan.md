@@ -1,6 +1,6 @@
 # Retention & Playtime Plan: Baby's Terror: Escape the Nanny
 
-Last updated: **2026-12-11**. Branch: `BabyRagdoll-PickController-Improvement`.
+Last updated: **2026-12-23**. Branch: `BabyRagdoll-PickController-Improvement`.
 
 This is the working plan for raising retention and playtime. It records the starting numbers, what has been done, how to check that it worked, and what to build next. Update the **Status** section whenever something ships or a test ends.
 
@@ -107,7 +107,9 @@ Set up **2026-12-11** in Remote Config → Add A/B testing experiment, on parame
 
 These caps apply to every interstitial (Next, Pause, Replay) through `ShouldSkipInterstitial` in `ArcadiaSdkManager.cs`, and the live v41/v42 builds already read them.
 
-### 3.2 Release A (v43): implemented, not committed yet
+### 3.2 Release A (v43): submitted to Google Play on 2026-12-23
+
+Commit `1ec47c16`, tag `26.12.23(43)`, version code 43, together with the ANR fixes.
 
 Every behaviour change is behind a `game_settings` key (see section 6), so it can be A/B tested or switched off without a new build.
 
@@ -193,8 +195,8 @@ Every behaviour change is behind a `game_settings` key (see section 6), so it ca
 ## 4. Before shipping v43
 
 - [ ] Review unrelated local changes and keep them out of the Release A commit unless they're intended: `Assets/Scene/GamePlay.unity` (changed before this work), `Toon babies/.../eye2.mat`, `UserSettings/EditorUserSettings.asset`.
-- [ ] Commit the Release A scripts and `RetentionTests.cs`.
-- [ ] Raise `AndroidBundleVersionCode` from **42 → 43** in Player Settings.
+- [x] Commit the Release A scripts and `RetentionTests.cs`.
+- [x] Raise `AndroidBundleVersionCode` from **42 → 43** in Player Settings.
 - [ ] Check on a real Android device with Firebase DebugView (`adb shell setprop debug.firebase.analytics.app <package>`):
   - [ ] Each event appears once: `level_fail`/`level_complete`/`level_end` with the new parameters, `level_revive`, `assist_applied`, and `rewarded_offered`/`_accepted`/`_granted`.
   - [ ] Watching an interstitial or rewarded ad logs **no** `session_end`, and backgrounding the app logs exactly one.
@@ -204,6 +206,8 @@ Every behaviour change is behind a `game_settings` key (see section 6), so it ca
 - [ ] `game_settings` in the Firebase console still contains the live keys (`require_internet`, `show_update_on_start`, `rate_us_level`). Missing keys fall back to the in-app defaults, which are the new v43 behaviour.
 
 ### After v43 is live: A/B test Release A
+
+The day-by-day checks, tests and decision rules after release are in [PostV43ChecksAndTests.md](PostV43ChecksAndTests.md).
 
 | Setting | Value |
 |---|---|
