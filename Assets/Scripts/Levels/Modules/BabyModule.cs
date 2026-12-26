@@ -41,9 +41,10 @@ public class BabyModule : LevelModule
         if (!active)
             baby.SetActiveAndPositionAndRotation(false, null);
 
+        // The material is shared, so without the reset one possessed night leaves the eyes red on every later one.
+        baby.babyEyesRed.color = possessed ? Color.red : Color.white;
         if (possessed)
         {
-            baby.babyEyesRed.color = Color.red;
             baby.rb.isKinematic = true;
             baby.rb.useGravity = false;
         }

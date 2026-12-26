@@ -19,6 +19,9 @@ public class HintManager : Singleton<HintManager>
     GameObject _activeIndicator;
     PickableItem _lastHeld;
 
+    float _secondsOnTask;
+    bool _autoHintChecked;
+
     protected override void Awake()
     {
         base.Awake();
@@ -32,6 +35,8 @@ public class HintManager : Singleton<HintManager>
     // so a hint already on screen follows it.
     void Update()
     {
+        TickAutoHint();
+
         PickableItem held = HeldItem;
         if (held == _lastHeld)
             return;
@@ -44,6 +49,31 @@ public class HintManager : Singleton<HintManager>
         if (_hintShown || AutoTrailOn)
             RetargetTrail(level, task);
     }
+
+    // Night 1 has no Nanny, so a player who quits there was lost, not scared off.
+    void TickAutoHint()
+    {
+        if (_hintShown || _autoHintChecked)
+            return;
+
+        _secondsOnTask += Time.deltaTime;
+        int night = GamePreference.selectedLevel;
+        if (!IsAutoHintDue(night, _secondsOnTask, FirebaseManager.GameSettings))
+            return;
+
+        _autoHintChecked = true;
+        // Some tasks have no hint.
+        if (!HasCurrentHint())
+            return;
+
+        ShowCurrentHint();
+        AA_AnalyticsManager.Agent.TrackAutoHint(night, ObjectiveUIController.Instance.CurrentTaskIndex);
+    }
+
+    public static bool IsAutoHintDue(int night, float secondsOnTask, GameRemoteSettings settings) =>
+        settings.auto_hint_seconds > 0 &&
+        night <= settings.auto_hint_until_night &&
+        secondsOnTask >= settings.auto_hint_seconds;
 
     static PickableItem HeldItem => PickDropController.Instance.heldPickable;
 
@@ -61,6 +91,8 @@ public class HintManager : Singleton<HintManager>
 
     void OnTaskReceived(TaskType _)
     {
+        _secondsOnTask = 0f;
+        _autoHintChecked = false;
         UpdateHint();
         StartAutoTrail();
     }

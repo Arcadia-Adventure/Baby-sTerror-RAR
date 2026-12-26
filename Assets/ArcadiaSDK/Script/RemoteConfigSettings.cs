@@ -47,6 +47,11 @@ public class GameRemoteSettings
     public int assist_after_fails = 2;
     public float assist_speed_mult = 0.9f;
 
+    // Stuck this many seconds on one task, on the first auto_hint_until_night nights: show its hint
+    // for free. 0 = off.
+    public int auto_hint_seconds = 45;
+    public int auto_hint_until_night = 1;
+
     // Win screen counts down this many seconds, then starts the next night. 0 = off.
     public int auto_next_seconds = 0;
     // Main menu Play goes straight into the next unplayed night instead of level select.

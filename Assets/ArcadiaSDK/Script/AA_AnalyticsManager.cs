@@ -166,6 +166,14 @@ public class AA_AnalyticsManager : MonoBehaviour
         GameAnalyticsManager.DesignEvent("level:assist:" + level, failCount);
     }
 
+    public void TrackAutoHint(int level, int objectiveIndex)
+    {
+        FirebaseManager.LogDesignEvent("auto_hint",
+            new Firebase.Analytics.Parameter("level", level),
+            new Firebase.Analytics.Parameter("objective_index", objectiveIndex));
+        GameAnalyticsManager.DesignEvent("objective:auto_hint:" + level + ":" + objectiveIndex, 1);
+    }
+
     /// <summary>
     /// Rewarded funnel. Stages: offered (the choice was put on screen), accepted (the player asked
     /// for the ad), granted (the ad paid out the reward).

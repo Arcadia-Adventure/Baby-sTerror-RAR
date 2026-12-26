@@ -1,0 +1,288 @@
+# Babys Terror: Escape the Nanny, on Google Play. The app is live, so nothing here
+# reaches players by itself: production uploads are always drafts.
+#
+#   fastlane check                   check the build and release notes. Offline, uploads nothing
+#   fastlane status                  show what is on each Google Play track. Changes nothing
+#   fastlane internal                upload the build to internal testing (testers get it right away)
+#   fastlane to_production code:44   put a build from internal testing into a production draft
+#   fastlane release                 upload the build straight to a production draft
+#   fastlane listing                 update the title and descriptions in every language folder
+#   fastlane pictures                replace the store screenshots and the feature graphic
+#   fastlane icon                    replace the store listing icon
+# listing, pictures and icon go live after Google's review.
+#
+# Usual order: raise the version code in Unity, build the .aab, then check, internal, test on
+# a phone, to_production, and roll it out in Play Console.
+#
+# The build is ~/Desktop/Unity/apk/bt<version code>.aab, using the version code set in Unity.
+# For any other file add aab:/full/path/build.aab
+#
+# Store text: fastlane/metadata/android/<language>/title.txt, short_description.txt and full_description.txt
+# Store pictures: fastlane/metadata/android/en-GB/images. Other languages show the same ones.
+# The build lanes never touch the store text or pictures.
+# Release notes (optional): fastlane/metadata/android/en-GB/changelogs/<version code>.txt
+# Store icon: fastlane/metadata/android/en-GB/images/icon.png (512x512 PNG, up to 1 MB)
+#
+# Login: this game is on a different Play Console account from the other games, so it keeps its
+# own sign-in, in ~/.config/gcloud-babysterror. The normal gcloud sign-in is never used here.
+# Sign in once, picking the Google account that has access to this game in Play Console:
+#   CLOUDSDK_CONFIG=~/.config/gcloud-babysterror gcloud auth application-default login --scopes=openid,email,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/androidpublisher
+#   CLOUDSDK_CONFIG=~/.config/gcloud-babysterror gcloud auth application-default set-quota-project babys-terror-escape-the-b8bf8
+# The Google Play Android Developer API must be enabled in that Google Cloud project.
+# A service account key in fastlane/play-service-account.json is used instead if there is one.
+# This repo is public: never commit that key.
+require "open3"
+require "supply"
+
+default_platform(:android)
+
+APP_ID      = "com.OmmyGames.BabysTerror"
+HERE        = File.expand_path(__dir__) # full path: fastlane runs its upload steps from another folder
+PROJECT     = File.dirname(HERE)
+BUILDS      = File.join(Dir.home, "Desktop", "Unity", "apk")
+METADATA    = File.join(HERE, "metadata", "android")
+PLAY_KEY    = File.join(HERE, "play-service-account.json")
+SIGN_IN     = File.join(Dir.home, ".config", "gcloud-babysterror", "application_default_credentials.json")
+LANGUAGE    = "en-GB" # the default language of the store listing
+ICON        = File.join(METADATA, LANGUAGE, "images", "icon.png")
+NOTES_LIMIT = 500
+
+# The login file to use: the service account key if there is one, otherwise this game's own Google sign-in.
+def play_login
+  [PLAY_KEY, SIGN_IN].find { |file| File.exist?(file) } ||
+    UI.user_error!("Not signed in to this game's Play Console account. See the login steps at the top of fastlane/Fastfile")
+end
+
+def find_build(options)
+  path = options[:aab]
+  unless path
+    settings = File.read(File.join(PROJECT, "ProjectSettings", "ProjectSettings.asset"), encoding: "UTF-8")
+    path = File.join(BUILDS, "bt#{settings[/AndroidBundleVersionCode: (\d+)/, 1]}.aab")
+  end
+  path = File.expand_path(path, PROJECT)
+  UI.user_error!("No .aab file at #{path}. Build it in Unity, or give aab:/full/path/build.aab") unless path.end_with?(".aab") && File.exist?(path)
+  path
+end
+
+# Reads the app ID, version and signature from the .aab itself, with the tools that ship with Unity.
+def read_build(aab)
+  unity = File.read(File.join(PROJECT, "ProjectSettings", "ProjectVersion.txt"))[/m_EditorVersion: (\S+)/, 1]
+  android = "/Applications/Unity/Hub/Editor/#{unity}/PlaybackEngines/AndroidPlayer"
+  bundletool = Dir.glob("#{android}/Tools/bundletool-all-*.jar").first
+  manifest, status = Open3.capture2e("#{android}/OpenJDK/bin/java", "-jar", bundletool.to_s, "dump", "manifest", "--bundle=#{aab}")
+  UI.user_error!("Could not read #{aab}:\n#{manifest}") unless status.success?
+  certificate, = Open3.capture2e("#{android}/OpenJDK/bin/keytool", "-printcert", "-jarfile", aab)
+
+  build = {
+    aab: aab,
+    app: manifest[/package="([^"]+)"/, 1],
+    code: manifest[/android:versionCode="(\d+)"/, 1].to_i,
+    name: manifest[/android:versionName="([^"]+)"/, 1]
+  }
+  UI.user_error!("#{aab} is #{build[:app]}, not #{APP_ID}") unless build[:app] == APP_ID
+  UI.user_error!("#{aab} is a debug build") if manifest.include?('android:debuggable="true"')
+  UI.user_error!("#{aab} is not signed with the release keystore") if !certificate.include?("SHA256:") || certificate.include?("CN=Android Debug")
+  build
+end
+
+# The release notes files for this version code. Empty when none were written.
+def notes_for(code)
+  files = Dir.glob(File.join(METADATA, "*", "changelogs", "#{code}.txt"))
+  files.each do |file|
+    length = File.read(file, encoding: "UTF-8").strip.length
+    UI.user_error!("#{file} has #{length} characters, it needs 1 to #{NOTES_LIMIT}") unless length.between?(1, NOTES_LIMIT)
+  end
+  files
+end
+
+# What is on each Google Play track. Read-only: the temporary edit is thrown away.
+def play_tracks
+  with_play_edit(&:tracks)
+end
+
+# Opens a temporary edit on Google Play. It is thrown away unless the block commits it.
+def with_play_edit
+  Supply.config = FastlaneCore::Configuration.create(Supply::Options.available_options, { package_name: APP_ID, json_key: play_login })
+  client = Supply::Client.make_from_config
+  client.begin_edit(package_name: APP_ID)
+  yield client
+rescue FastlaneCore::Interface::FastlaneError => error
+  raise unless error.message.include?("does not have permission")
+  UI.user_error!("The Google login in #{play_login} has no access to #{APP_ID}. Sign in again with the account that has this game in Play Console, see the top of fastlane/Fastfile")
+ensure
+  client.abort_current_edit if client&.current_edit
+end
+
+def releases_on(tracks, name)
+  tracks.select { |track| track.track == name }.flat_map { |track| track.releases || [] }
+end
+
+def show_tracks(tracks)
+  tracks.each do |track|
+    (track.releases || []).each do |release|
+      percent = release.user_fraction ? " to #{(release.user_fraction * 100).round(1)}% of players" : ""
+      UI.message("#{track.track}: #{release.name} (#{(release.version_codes || []).join(', ')}) #{release.status}#{percent}")
+    end
+  end
+end
+
+# An upload replaces the release entry on the track, so never do it during a staged rollout.
+def stop_on_rollout(tracks)
+  return unless releases_on(tracks, "production").any? { |release| release.status == "inProgress" }
+  UI.user_error!("Production has a staged rollout in progress. Finish or halt it in Play Console first")
+end
+
+# Every upload asks first. Pass yes:true to skip the question.
+def confirm_upload(question, options)
+  return if options[:yes] == true
+  UI.user_error!("Cancelled, nothing uploaded") unless UI.confirm(question)
+end
+
+def upload_build(track, status, place, options)
+  build = read_build(find_build(options))
+  notes = notes_for(build[:code])
+  tracks = play_tracks
+  show_tracks(tracks)
+
+  newest = tracks.flat_map { |t| t.releases || [] }.flat_map { |r| r.version_codes || [] }.map(&:to_i).max.to_i
+  UI.user_error!("Version code #{build[:code]} is not above #{newest}, which is already on Google Play. Raise it in Unity and build again") unless build[:code] > newest
+  stop_on_rollout(tracks) if track == "production"
+
+  UI.important("No release notes for #{build[:code]}. To add some: #{METADATA}/#{LANGUAGE}/changelogs/#{build[:code]}.txt") if notes.empty?
+  confirm_upload("Upload #{build[:name]} (#{build[:code]}) to #{place}?", options)
+  upload_to_play_store(
+    package_name: APP_ID,
+    json_key: play_login,
+    aab: build[:aab],
+    track: track,
+    release_status: status,
+    metadata_path: METADATA,
+    skip_upload_changelogs: notes.empty?,
+    skip_upload_apk: true,
+    skip_upload_metadata: true,
+    skip_upload_images: true,
+    skip_upload_screenshots: true
+  )
+end
+
+platform :android do
+  before_all do
+    configured = CredentialsManager::AppfileConfig.try_fetch_value(:package_name)
+    UI.user_error!("Appfile points at #{configured}, expected #{APP_ID}") unless configured == APP_ID
+  end
+
+  desc "Check the build and its release notes. Offline, uploads nothing"
+  lane :check do |options|
+    build = read_build(find_build(options))
+    notes = notes_for(build[:code])
+    UI.message("Build: #{build[:aab]} (#{(File.size(build[:aab]) / 1_000_000.0).round(1)} MB)")
+    UI.message("Release notes: #{notes.empty? ? 'none' : notes.map { |file| file.sub("#{METADATA}/", '') }.join(', ')}")
+    UI.success("#{build[:name]} (#{build[:code]}) is a signed release build of #{APP_ID}")
+  end
+
+  desc "Show what is on each Google Play track. Changes nothing"
+  lane :status do
+    show_tracks(play_tracks)
+  end
+
+  desc "Upload the build to internal testing. Testers get it right away"
+  lane :internal do |options|
+    upload_build("internal", "completed", "internal testing", options)
+  end
+
+  desc "Put a build from internal testing into a production draft: fastlane to_production code:44"
+  lane :to_production do |options|
+    code = options[:code].to_i
+    UI.user_error!("Give the version code, for example: fastlane to_production code:44") unless code > 0
+    tracks = play_tracks
+    show_tracks(tracks)
+    UI.user_error!("Build #{code} is not on internal testing") unless releases_on(tracks, "internal").any? { |release| (release.version_codes || []).map(&:to_i).include?(code) }
+    stop_on_rollout(tracks)
+    confirm_upload("Put build #{code} into a production draft?", options)
+    upload_to_play_store(
+      package_name: APP_ID,
+      json_key: play_login,
+      track: "internal",
+      version_code: code,
+      track_promote_to: "production",
+      track_promote_release_status: "draft",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Upload the build straight to a production draft"
+  lane :release do |options|
+    upload_build("production", "draft", "a production draft", options)
+  end
+
+  desc "Replace the store listing icon. Goes live after Google's review"
+  lane :icon do |options|
+    UI.user_error!("No icon at #{ICON}") unless File.exist?(ICON)
+    width, height = File.binread(ICON, 8, 16).unpack("N2")
+    UI.user_error!("#{ICON} is #{width}x#{height}, it needs to be 512x512") unless [width, height] == [512, 512]
+    UI.user_error!("#{ICON} is over 1 MB") if File.size(ICON) > 1_048_576
+    confirm_upload("Replace the live store icon with #{ICON}?", options)
+    with_play_edit do |client|
+      client.upload_image(image_path: ICON, image_type: "icon", language: LANGUAGE)
+      count = client.fetch_images(image_type: "icon", language: LANGUAGE).count
+      UI.user_error!("Expected 1 icon on the listing, found #{count}. Nothing was changed") unless count == 1
+      client.validate_current_edit!
+      client.commit_current_edit!
+    end
+    UI.success("Icon sent to Google Play")
+  end
+
+  desc "Update the title and descriptions in every language folder"
+  lane :listing do |options|
+    limits = { "title" => 30, "short_description" => 80, "full_description" => 4000 }
+    texts = Dir.glob(File.join(METADATA, "*", "title.txt")).sort.to_h do |file|
+      folder = File.dirname(file)
+      [File.basename(folder), limits.to_h do |name, limit|
+        text = File.read(File.join(folder, "#{name}.txt"), encoding: "UTF-8").strip
+        UI.user_error!("#{folder}/#{name}.txt has #{text.length} characters, it needs 1 to #{limit}") unless text.length.between?(1, limit)
+        [name, text]
+      end]
+    end
+    UI.message("Title: #{texts[LANGUAGE]['title']}")
+    confirm_upload("Update the live store text in #{texts.keys.join(', ')}?", options)
+    with_play_edit do |client|
+      video = client.listing_for_language(LANGUAGE).video
+      texts.each do |language, text|
+        entry = client.listing_for_language(language)
+        entry.title = text["title"]
+        entry.short_description = text["short_description"]
+        entry.full_description = text["full_description"]
+        entry.video = video
+        entry.save
+      end
+      client.validate_current_edit!
+      client.commit_current_edit!
+    end
+    UI.success("Store text sent to Google Play")
+  end
+
+  desc "Replace the store screenshots and the feature graphic"
+  lane :pictures do |options|
+    images = File.join(METADATA, LANGUAGE, "images")
+    banner = File.join(images, "featureGraphic.png")
+    screenshots = Dir.glob(File.join(images, "phoneScreenshots", "*.jpg")).sort
+    UI.user_error!("No feature graphic at #{banner}") unless File.exist?(banner)
+    UI.user_error!("Google Play needs 2 to 8 screenshots, found #{screenshots.size}") unless screenshots.size.between?(2, 8)
+    confirm_upload("Replace the live store pictures with #{screenshots.size} screenshots and a new feature graphic?", options)
+    with_play_edit do |client|
+      client.upload_image(image_path: banner, image_type: "featureGraphic", language: LANGUAGE)
+      %w[phoneScreenshots sevenInchScreenshots tenInchScreenshots].each do |type|
+        client.clear_screenshots(image_type: type, language: LANGUAGE)
+        screenshots.each { |file| client.upload_image(image_path: file, image_type: type, language: LANGUAGE) }
+      end
+      client.validate_current_edit!
+      client.commit_current_edit!
+    end
+    UI.success("Store pictures sent to Google Play")
+  end
+end

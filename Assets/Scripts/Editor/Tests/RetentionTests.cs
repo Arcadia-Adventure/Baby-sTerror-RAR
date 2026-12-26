@@ -34,6 +34,18 @@ public class RetentionTests
         Assert.AreEqual(0.9f, settings.assist_speed_mult, 0.0001f);
         Assert.AreEqual(0, settings.auto_next_seconds, "Auto-next stays off until it's tested.");
         Assert.IsTrue(settings.play_opens_next_night);
+        Assert.AreEqual(45, settings.auto_hint_seconds);
+        Assert.AreEqual(1, settings.auto_hint_until_night);
+    }
+
+    [TestCase(1, 44f, 45, 1, false)]
+    [TestCase(1, 45f, 45, 1, true)]
+    [TestCase(2, 60f, 45, 1, false)]
+    [TestCase(1, 999f, 0, 1, false)]
+    public void AutoHint_IsDue_OnlyOnEarlyNightsAfterTheWait(int night, float seconds, int wait, int untilNight, bool expected)
+    {
+        var settings = new GameRemoteSettings { auto_hint_seconds = wait, auto_hint_until_night = untilNight };
+        Assert.AreEqual(expected, HintManager.IsAutoHintDue(night, seconds, settings));
     }
 
     [Test]

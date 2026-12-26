@@ -294,6 +294,8 @@ Start after the v43 numbers are in.
 | `revive_enabled` | **true** | Offer revive for a rewarded ad (old = false) |
 | `revives_per_night` | 1 | Revives allowed per attempt |
 | `revive_countdown` | 5 | Seconds the revive offer stays up |
+| `auto_hint_seconds` | **45** | v45. Seconds stuck on one task before its hint shows for free (0 = off, the old behaviour) |
+| `auto_hint_until_night` | **1** | v45. The last night that gets the free hint |
 | `assist_after_fails` | **2** | Fails on one night before assist kicks in (0 = off, the old behaviour) |
 | `assist_speed_mult` | 0.9 | Nanny speed during assist, clamped to 0.5–1 |
 | `auto_next_seconds` | 0 | Win-panel countdown to the next night (0 = off) |

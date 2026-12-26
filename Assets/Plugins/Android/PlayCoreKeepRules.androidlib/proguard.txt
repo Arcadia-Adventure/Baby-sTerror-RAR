@@ -1,5 +1,10 @@
+# Classes the C# code looks up by name, so code shrinking must not remove or rename them.
+# Applied by the consumerProguardFiles line in Assets/Plugins/Android/mainTemplate.gradle.
 -keep class com.google.android.play.core.appupdate.** { *; }
 -keep class com.google.android.play.core.install.** { *; }
 -keep class com.google.android.play.core.review.** { *; }
 -keep class com.google.android.play.core.common.** { *; }
 -keep class com.google.android.play.core.listener.** { *; }
+
+# Unity IAP. The Unity Ads SDK used to keep these until it was removed in v44.
+-keep class com.android.billingclient.api.** { *; }

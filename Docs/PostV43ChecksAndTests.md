@@ -1,6 +1,6 @@
 # v43 Post-Release Checks & Tests
 
-Last updated: **2026-12-23**. Related: [RetentionPlan.md](RetentionPlan.md) has the goals, the baseline data and the Release B/C roadmap.
+Last updated: **2026-12-26**. Related: [RetentionPlan.md](RetentionPlan.md) has the goals, the baseline data and the Release B/C roadmap.
 
 v43 (version code 43, tag `26.12.23(43)`, commit `1ec47c16`) was submitted to Google Play on **2026-12-23**. It contains Release A:
 - analytics fixes;
@@ -172,6 +172,7 @@ Then open Firebase → Analytics → DebugView and pick the device.
 
   v43 fixed two causes: AdMob callbacks now run on the Unity thread, and `NotificationManager` no longer does work on `OnApplicationPause(true)`. The `nativePollOnce` share should fall.
 - [ ] **If the Firebase binder cluster persists,** turn off `google_analytics_automatic_screen_reporting_enabled` in v44.
+- [ ] **New in v43: `WebViewChromium.evaluateJavaScript`** (1 event, 1 user, seen 2026-12-25). The main thread was stuck running JavaScript in a WebView, most likely an ad's, on Chrome 101 from May 2022. Act only if it reaches several users or newer WebView versions. The full stack trace shows which SDK called it.
 
 ---
 
@@ -237,6 +238,47 @@ Revenue only covers the days since the dimension was registered (section 1). Tak
 
 ---
 
+## v44: AdMob only
+
+The Liftoff, Meta, Pangle and Unity Ads adapters and the unused LevelPlay SDK were removed from the project on 2026-12-26 (Android and iOS).
+
+**Why:** AdMob mediation report, about 30 days:
+
+| Source | Earned | Share | Note |
+|---|---|---|---|
+| AdMob Network | $13.35 | 80% | |
+| Unity Ads | $1.82 | 11% | 6.1 s average load time, 38% of loaded ads shown |
+| Pangle | $1.02 | 6% | |
+| Liftoff | $0.45 | 3% | Won 7,465 auctions, showed 169 ads |
+| Meta | no row | 0% | |
+
+**Side effect:** the AdMob Android SDK goes from 25.5.0 to 25.4.0. Only the Pangle adapter asked for 25.5.0, and 25.4.0 is what the AdMob Unity plugin 11.5.0 declares.
+
+**Side effect, fixed 2026-12-26:** the Unity Ads SDK carried the code-shrinking rule that kept Google's billing classes, so the first v44 build had no `BillingClient` and purchases could not work. The rule is now in `Assets/Plugins/Android/PlayCoreKeepRules.androidlib/proguard.txt`. That file was never applied before (v43 shipped without the in-app review and update classes), so `mainTemplate.gradle` now names it. Do not ship a v44 build made before this fix.
+
+- [ ] **AdMob console:** remove the four partners from the mediation groups (this also covers v41–v43 players). Check for unpaid balances first.
+- [ ] **AdMob console:** turn off house ads on interstitials unless they promote another game. They were 25% of impressions and earned $0. Keep them on rewarded ads.
+- [ ] **v44 build (after the fix):** no Vungle, Meta, ironSource, Unity Ads or ByteDance entries, `AD_ID` still there, and `BillingClient` and `ReviewManagerFactory` present in the dex. The first build passed the partner and `AD_ID` checks at 235.8 MB (v43: 248.4 MB) but had no billing classes.
+- [ ] **From internal testing, on a device:** both purchases (Remove Ads, Unlock All Levels) show a price and complete with a license tester account.
+- [ ] **From internal testing, on a device:** the rating request runs without a `[StoreReviewManager]` warning in logcat. Google may choose not to show the popup.
+- [ ] **On a device:** a banner, an interstitial and a rewarded ad (hint and revive) load, show and close, and the reward is granted.
+- [ ] **1–2 weeks later:** ad revenue per daily user is no worse than $0.0027.
+
+---
+
+## v45: store page and Night 1
+
+- **Remote Config was emptied on 2026-12-25** (Console, versions 7 to 11). The "Allow user play without internet" test was rolled out with its Baseline, then `game_settings` and `ads_settings` were deleted. Every player now gets the in-app defaults: internet required, no interstitial caps. **The ads test in section 6 can't be decided from new data unless it is set up again.**
+- **Store page (2026-12-26):** new name "Baby Terror: Escape the Nanny" and new text in en-GB, es-419, pt-BR and id. The old text described playing as the baby, which is not the game. The old text and pictures are in `fastlane/previous-listing/`.
+- **Night 1:** after 45 s on one task the hint shows for free (`auto_hint_seconds`, `auto_hint_until_night`). Events: Firebase `auto_hint`, GameAnalytics `objective:auto_hint:<night>:<task>`. The controls overlay still waits for the drop-off data in section 5.
+- **Baby's eyes:** v44 shipped with red eyes on every night, because the possessed nights write to the shared material and never reset it. `BabyModule` now sets the colour every night.
+
+- [ ] **Play Console:** redo the content rating questionnaire (it was Everyone / PEGI 3) and check the target age and Data safety form.
+- [ ] **After that:** `fastlane pictures`, then the new icon with `fastlane icon`.
+- [ ] **v45 build:** the launcher shows the new name, the baby's eyes are normal on Night 1, and the free hint appears.
+
+---
+
 ## 8. Next tests (queue)
 
 | Test | Build | Parameter | Starts |
@@ -277,7 +319,7 @@ Revenue only covers the days since the dimension was registered (section 1). Tak
 | D4–7 retention (ads test, Baseline / Variant A) | 4.7% / 6.2% | | | |
 | Engagement time per active user (30 days) | 13m 44s | | | ≥ 20m |
 | Revive take-up (accepted ÷ offered) | n/a | | | |
-| ARPDAU | current | | | no worse than −5% |
+| ARPDAU (ads) | $0.0027 (about 30 days to Dec 2026) | | | no worse than −5% |
 | User-perceived crash rate | v42 | | | < 1.09% |
 | User-perceived ANR rate | v42 | | | < 0.47% |
 
@@ -288,4 +330,5 @@ Revenue only covers the days since the dimension was registered (section 1). Tak
 | 2026-12-11 | Ads test started | n/a | n/a |
 | 2026-12-22 | Ads test interim (903 users) | D1 flat (+0.6 points); D4–7 +1.5 points (p = 0.16) | Keep running |
 | 2026-12-23 | v43 submitted to Google Play | n/a | n/a |
+| 2026-12-26 | AdMob mediation report (about 30 days) | $16.64 in total, 80% from AdMob | Go AdMob only in v44 |
 | | | | |
